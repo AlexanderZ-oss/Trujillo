@@ -75,13 +75,8 @@ class DiversionController {
     async getDiversion(req, res, next) {
         try {
             const filters = req.query;
-            const diversion = await Diversion.findAll(filters);
-            
-            res.json({
-                success: true,
-                data: diversion,
-                count: diversion.length
-            });
+            const { data, count } = await Diversion.findAll(filters);
+            res.json({ success: true, data, count });
         } catch (error) {
             next(error);
         }
@@ -169,7 +164,7 @@ class DiversionController {
     async createDiversion(req, res, next) {
         try {
             // Verificar permisos
-            if (!['admin', 'editor'].includes(req.user.rol)) {
+            if (!['admin', 'editor'].includes(req.userRole)) {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado. Se requieren permisos de administrador o editor.'
@@ -241,7 +236,7 @@ class DiversionController {
     async updateDiversion(req, res, next) {
         try {
             // Verificar permisos
-            if (!['admin', 'editor'].includes(req.user.rol)) {
+            if (!['admin', 'editor'].includes(req.userRole)) {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado. Se requieren permisos de administrador o editor.'
@@ -294,7 +289,7 @@ class DiversionController {
     async deleteDiversion(req, res, next) {
         try {
             // Verificar permisos (solo admin puede eliminar)
-            if (req.user.rol !== 'admin') {
+            if (req.userRole !== 'admin') {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado. Se requieren permisos de administrador.'
@@ -572,7 +567,7 @@ class DiversionController {
     async getEstadisticas(req, res, next) {
         try {
             // Verificar permisos
-            if (!['admin', 'editor'].includes(req.user.rol)) {
+            if (!['admin', 'editor'].includes(req.userRole)) {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado'

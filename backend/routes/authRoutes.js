@@ -19,14 +19,14 @@ const loginValidation = [
 // Rutas públicas
 router.post('/register', registerValidation, authController.register);
 router.post('/login', loginValidation, authController.login);
-router.post('/forgot-password', authController.forgotPassword);
-router.post('/reset-password', authController.resetPassword);
+// router.post('/forgot-password', authController.forgotPassword);
+// router.post('/reset-password', authController.resetPassword);
 
 // Rutas protegidas
 router.get('/me', authenticateToken, authController.getCurrentUser);
 router.post('/logout', authenticateToken, authController.logout);
-router.post('/change-password', authenticateToken, authController.changePassword);
-router.put('/update-profile', authenticateToken, authController.updateProfile);
-router.get('/validate-token', authenticateToken, authController.validateToken);
+// router.post('/change-password', authenticateToken, authController.changePassword);
+// router.put('/update-profile', authenticateToken, authController.updateProfile);
+// router.get('/validate-token', authenticateToken, authController.validateToken);
 
 module.exports = router;

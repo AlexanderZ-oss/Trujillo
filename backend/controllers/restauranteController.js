@@ -76,13 +76,8 @@ class RestauranteController {
     async getRestaurantes(req, res, next) {
         try {
             const filters = req.query;
-            const restaurantes = await Restaurante.findAll(filters);
-            
-            res.json({
-                success: true,
-                data: restaurantes,
-                count: restaurantes.length
-            });
+            const { data, count } = await Restaurante.findAll(filters);
+            res.json({ success: true, data, count });
         } catch (error) {
             next(error);
         }
@@ -169,7 +164,7 @@ class RestauranteController {
     async createRestaurante(req, res, next) {
         try {
             // Verificar permisos
-            if (!['admin', 'editor'].includes(req.user.rol)) {
+            if (!['admin', 'editor'].includes(req.userRole)) {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado. Se requieren permisos de administrador o editor.'
@@ -239,7 +234,7 @@ class RestauranteController {
     async updateRestaurante(req, res, next) {
         try {
             // Verificar permisos
-            if (!['admin', 'editor'].includes(req.user.rol)) {
+            if (!['admin', 'editor'].includes(req.userRole)) {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado. Se requieren permisos de administrador o editor.'
@@ -292,7 +287,7 @@ class RestauranteController {
     async deleteRestaurante(req, res, next) {
         try {
             // Verificar permisos (solo admin puede eliminar)
-            if (req.user.rol !== 'admin') {
+            if (req.userRole !== 'admin') {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado. Se requieren permisos de administrador.'
@@ -445,7 +440,7 @@ class RestauranteController {
     async getEstadisticas(req, res, next) {
         try {
             // Verificar permisos
-            if (!['admin', 'editor'].includes(req.user.rol)) {
+            if (!['admin', 'editor'].includes(req.userRole)) {
                 return res.status(401).json({
                     success: false,
                     message: 'No autorizado'
