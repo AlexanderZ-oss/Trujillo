@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diversión en Trujillo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-landmark"></i> Trujillo<span>Turismo</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="hoteles.html"><i class="fas fa-hotel"></i> Hoteles</a></li>
+                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="actividades.html"><i class="fas fa-calendar-alt"></i> Actividades</a></li>
+                    <li><a href="diversion.html" class="active"><i class="fas fa-music"></i> Diversión</a></li>
+                    <li><a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a></li>
+                    <li><a href="registro.html" class="register-btn"><i class="fas fa-user-plus"></i> Registrarse</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Diversión -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Diversión y Vida Nocturna</h2>
+                <p class="section-subtitle">Descubre las mejores discotecas, bares, conciertos y eventos para jóvenes en Trujillo</p>
+            </div>
+
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="all">Todo</button>
+                <button class="tab-btn" data-category="discotecas">Discotecas</button>
+                <button class="tab-btn" data-category="bares">Bares</button>
+                <button class="tab-btn" data-category="conciertos">Conciertos</button>
+                <button class="tab-btn" data-category="eventos">Eventos Especiales</button>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar lugares o eventos...">
+                </div>
+            </div>
+
+            <div class="fun-grid" id="funGrid">
+                <!-- Los lugares de diversión se cargarán dinámicamente -->
+            </div>
+
+            <!-- Template para tarjeta de diversión -->
+            <template id="funTemplate">
+                <div class="fun-card" data-category="{categoria}">
+                    <div class="fun-image" style="background-image: url('{imagen}');">
+                        <div class="fun-type">{tipo}</div>
+                    </div>
+                    <div class="fun-content">
+                        <h3 class="fun-title">{nombre}</h3>
+                        <p class="fun-location"><i class="fas fa-map-marker-alt"></i> {ubicacion}</p>
+                        <p class="fun-description">{descripcion}</p>
+                        <div class="fun-details">
+                            <span><i class="fas fa-clock"></i> {horario}</span>
+                            <span><i class="fas fa-money-bill-wave"></i> {precio}</span>
+                        </div>
+                        <div class="fun-features">
+                            {caracteristicas}
+                        </div>
+                        <button class="btn btn-primary more-info" data-id="{id}">Más Información</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Modal de Detalles -->
+    <div id="funModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detalles</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-landmark"></i> Trujillo Turismo</h3>
+                    <p>Tu guía completa para descubrir la belleza y cultura de Trujillo, Perú.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="hoteles.html">Hoteles</a></li>
+                        <li><a href="restaurantes.html">Restaurantes</a></li>
+                        <li><a href="actividades.html">Actividades</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Trujillo, La Libertad, Perú</p>
+                    <p><i class="fas fa-phone"></i> +51 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@trujilloturismo.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trujillo Turismo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Datos de lugares de diversión
+        const diversion = [
+            // Discotecas
+            {
+                id: 1,
+                nombre: "Discoteca Las Tinieblas",
+                ubicacion: "Av. Larco 1234, Trujillo",
+                descripcion: "La discoteca más grande y moderna de Trujillo con tres pisos, cada uno con música diferente: reggaetón, electrónica y salsa.",
+                imagen: "https://images.unsplash.com/photo-1519677100203-7c61d0b01354?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "discotecas",
+                tipo: "Discoteca",
+                horario: "Jueves-Sábado: 10 PM - 5 AM",
+                precio: "Entrada: S/ 30-50 (incluye consumición)",
+                caracteristicas: '<span class="feature-tag">VIP Area</span><span class="feature-tag">Pista Grande</span><span class="feature-tag">DJ Internacional</span>',
+                edadMinima: 18,
+                musica: ["Reggaetón", "Electrónica", "Salsa", "Urbano"],
+                capacidad: 1500,
+                telefono: "+51 44 987654",
+                eventosEspeciales: "Viernes de Ladies Night, Sábados con DJs internacionales"
+            },
+            {
+                id: 2,
+                nombre: "Club Nocturno Eclipse",
+                ubicacion: "Jr. Pizarro 789, Trujillo",
+                descripcion: "Club elegante con ambiente sofisticado, ideal para adultos. Música house, lounge y sesiones de DJ en vivo.",
+                imagen: "https://images.unsplash.com/photo-1541535650810-10d26f5c2ab3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "discotecas",
+                tipo: "Club Nocturno",
+                horario: "Miércoles-Sábado: 9 PM - 4 AM",
+                precio: "Entrada: S/ 40-60",
+                caracteristicas: '<span class="feature-tag">Bar Premium</span><span class="feature-tag">Terraza</span><span class="feature-tag">Reservas VIP</span>',
+                edadMinima: 21,
+                musica: ["House", "Lounge", "Deep House", "Tech House"],
+                capacidad: 800,
+                telefono: "+51 44 876543",
+                eventosEspeciales: "Noches temáticas, Fiestas de espuma"
+            },
+            
+            // Bares
+            {
+                id: 3,
+                nombre: "Bar La Casona",
+                ubicacion: "Jr. Independencia 456, Trujillo",
+                descripcion: "Bar temático en casona colonial con más de 100 tipos de cervezas artesanales nacionales e internacionales.",
+                imagen: "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                categoria: "bares",
+                tipo: "Bar de Cervezas",
+                horario: "Lunes-Domingo: 5 PM - 2 AM",
+                precio: "Cervezas: S/ 15-30",
+                caracteristicas: '<span class="feature-tag">100+ Cervezas</span><span class="feature-tag">Tablas</span><span class="feature-tag">Música en Vivo</span>',
+                edadMinima: 18,
+                musica: ["Rock", "Alternativo", "Acústico"],
+                capacidad: 200,
+                telefono: "+51 44 765432",
+                especialidad: "Cervezas artesanales peruanas"
+            },
+            {
+                id: 4,
+                nombre: "Karaoke Bar La Voz",
+                ubicacion: "Av. España 2345, Trujillo",
+                descripcion: "Bar karaoke con salas privadas y área pública. Perfecto para cumpleaños y despedidas.",
+                imagen: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "bares",
+                tipo: "Karaoke Bar",
+                horario: "Martes-Domingo: 7 PM - 3 AM",
+                precio: "Sala privada: S/ 80-150/hora",
+                caracteristicas: '<span class="feature-tag">Salas Privadas</span><span class="feature-tag">+5000 Canciones</span><span class="feature-tag">Happy Hour</span>',
+                edadMinima: 18,
+                musica: ["Karaoke", "Pop", "Rock"],
+                capacidad: 120,
+                telefono: "+51 44 654321",
+                salas: ["Sala pequeña (6 pers)", "Sala mediana (12 pers)", "Sala grande (20 pers)"]
+            },
+            
+            // Conciertos
+            {
+                id: 5,
+                nombre: "Concierto Rock Trujillo 2024",
+                ubicacion: "Coliseo Gran Chimú",
+                descripcion: "Festival de rock con bandas nacionales e internacionales. 12 horas de música en vivo.",
+                imagen: "https://images.unsplash.com/photo-1501281668745-f6f2616e4e21?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "conciertos",
+                tipo: "Concierto",
+                horario: "15 Junio 2024: 2 PM - 2 AM",
+                precio: "General: S/ 80, VIP: S/ 150",
+                caracteristicas: '<span class="feature-tag">+10 Bandas</span><span class="feature-tag">Zona VIP</span><span class="feature-tag">Food Trucks</span>',
+                edadMinima: 16,
+                musica: ["Rock", "Metal", "Alternativo"],
+                artistas: ["Bandas nacionales", "DJ internacional", "Artistas invitados"],
+                fecha: "15/06/2024",
+                telefono: "+51 44 543210"
+            },
+            {
+                id: 6,
+                nombre: "Festival de Música Electrónica",
+                ubicacion: "Campo de Marte, Trujillo",
+                descripcion: "Festival de música electrónica con DJs nacionales e internacionales en un escenario al aire libre.",
+                imagen: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "conciertos",
+                tipo: "Festival Electrónico",
+                horario: "20 Julio 2024: 8 PM - 6 AM",
+                precio: "Early Bird: S/ 60, General: S/ 90",
+                caracteristicas: '<span class="feature-tag">+8 DJs</span><span class="feature-tag">Laser Show</span><span class="feature-tag">Zona Chill</span>',
+                edadMinima: 18,
+                musica: ["Electrónica", "Techno", "Trance", "House"],
+                artistas: ["DJ Internacional", "Productores nacionales"],
+                fecha: "20/07/2024",
+                telefono: "+51 44 432109"
+            },
+            
+            // Eventos Especiales
+            {
+                id: 7,
+                nombre: "Fiesta de la Espuma",
+                ubicacion: "Discoteca Las Tinieblas",
+                descripcion: "Evento especial con máquinas de espuma, DJs invitados y ambiente festivo. La fiesta más esperada del verano.",
+                imagen: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "eventos",
+                tipo: "Fiesta Temática",
+                horario: "12 Enero 2024: 10 PM - 5 AM",
+                precio: "Anticipada: S/ 40, Puerta: S/ 60",
+                caracteristicas: '<span class="feature-tag">Espuma</span><span class="feature-tag">DJ Invitados</span><span class="feature-tag">Barra Libre</span>',
+                edadMinima: 18,
+                musica: ["Reggaetón", "Electrónica", "Urbano"],
+                incluye: "1 consumición, Acceso a zona de espuma",
+                fecha: "12/01/2024",
+                telefono: "+51 44 987654"
+            },
+            {
+                id: 8,
+                nombre: "Noche de Stand Up Comedy",
+                ubicacion: "Teatro Municipal",
+                descripcion: "Show de comedia en vivo con los mejores comediantes nacionales. Risas garantizadas.",
+                imagen: "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "eventos",
+                tipo: "Show de Comedia",
+                horario: "25 Mayo 2024: 8 PM - 10:30 PM",
+                precio: "Platea: S/ 50, VIP: S/ 80",
+                caracteristicas: '<span class="feature-tag">+3 Comediantes</span><span class="feature-tag">Interacción</span><span class="feature-tag">Bar Service</span>',
+                edadMinima: 16,
+                artistas: ["Comediante principal", "Aperturas locales"],
+                fecha: "25/05/2024",
+                telefono: "+51 44 321098"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const funGrid = document.getElementById('funGrid');
+            const template = document.getElementById('funTemplate');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const searchInput = document.getElementById('searchInput');
+            const funModal = document.getElementById('funModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const closeModal = document.querySelector('.close-modal');
+
+            function renderDiversion(diversionArray) {
+                funGrid.innerHTML = '';
+                diversionArray.forEach(item => {
+                    const card = document.createElement('div');
+                    let html = template.innerHTML
+                        .replace(/{id}/g, item.id)
+                        .replace(/{nombre}/g, item.nombre)
+                        .replace(/{ubicacion}/g, item.ubicacion)
+                        .replace(/{descripcion}/g, item.descripcion)
+                        .replace(/{imagen}/g, item.imagen)
+                        .replace(/{categoria}/g, item.categoria)
+                        .replace(/{tipo}/g, item.tipo)
+                        .replace(/{horario}/g, item.horario)
+                        .replace(/{precio}/g, item.precio)
+                        .replace(/{caracteristicas}/g, item.caracteristicas);
+                    
+                    card.innerHTML = html;
+                    card.classList.add('animate-card');
+                    funGrid.appendChild(card);
+                });
+
+                // Agregar event listeners
+                document.querySelectorAll('.more-info').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const itemId = parseInt(this.getAttribute('data-id'));
+                        showFunDetails(itemId);
+                    });
+                });
+            }
+
+            function filterDiversion() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const activeCategory = document.querySelector('.tab-btn.active').getAttribute('data-category');
+
+                let filtered = diversion.filter(item => {
+                    const matchesSearch = item.nombre.toLowerCase().includes(searchTerm) ||
+                                         item.descripcion.toLowerCase().includes(searchTerm) ||
+                                         item.tipo.toLowerCase().includes(searchTerm);
+
+                    const matchesCategory = activeCategory === 'all' || item.categoria === activeCategory;
+
+                    return matchesSearch && matchesCategory;
+                });
+
+                renderDiversion(filtered);
+            }
+
+            function showFunDetails(id) {
+                const item = diversion.find(d => d.id === id);
+                if (!item) return;
+
+                modalTitle.textContent = item.nombre;
+
+                let musicaHTML = '';
+                if (item.musica) {
+                    musicaHTML = item.musica.map(m => `<span class="feature-tag">${m}</span>`).join('');
+                }
+
+                modalContent.innerHTML = `
+                    <div class="fun-details-modal">
+                        <div class="detail-image" style="background-image: url('${item.imagen}'); height: 250px; border-radius: 8px; margin-bottom: 20px; position: relative;">
+                            <div style="position: absolute; top: 10px; left: 10px; background: #e74c3c; color: white; padding: 5px 10px; border-radius: 4px;">${item.tipo}</div>
+                        </div>
+                        <div class="detail-info">
+                            <div style="margin-bottom: 15px;">
+                                <h3 style="color: #2c3e50; margin-bottom: 5px;">${item.nombre}</h3>
+                                <p style="color: #666; margin-bottom: 10px;"><i class="fas fa-map-marker-alt"></i> ${item.ubicacion}</p>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                                <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                                    <p style="margin: 0; font-weight: 500;"><i class="fas fa-clock"></i> Horario</p>
+                                    <p style="margin: 5px 0 0 0;">${item.horario}</p>
+                                </div>
+                                <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                                    <p style="margin: 0; font-weight: 500;"><i class="fas fa-money-bill-wave"></i> Precio</p>
+                                    <p style="margin: 5px 0 0 0;">${item.precio}</p>
+                                </div>
+                                <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                                    <p style="margin: 0; font-weight: 500;"><i class="fas fa-user"></i> Edad Mínima</p>
+                                    <p style="margin: 5px 0 0 0;">${item.edadMinima} años</p>
+                                </div>
+                            </div>
+                            
+                            <p><strong>Descripción:</strong></p>
+                            <p>${item.descripcion}</p>
+                            
+                            ${item.musica ? `
+                            <p style="margin-top: 15px;"><strong>Música:</strong></p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px;">
+                                ${musicaHTML}
+                            </div>
+                            ` : ''}
+                            
+                            ${item.telefono ? `<p style="margin-top: 15px;"><strong><i class="fas fa-phone"></i> Teléfono:</strong> ${item.telefono}</p>` : ''}
+                            
+                            ${item.fecha ? `<p><strong><i class="fas fa-calendar"></i> Fecha del Evento:</strong> ${item.fecha}</p>` : ''}
+                            
+                            <div style="margin-top: 25px; display: flex; gap: 10px;">
+                                <button class="btn btn-primary" onclick="reservarEntrada(${item.id})">Reservar Entrada</button>
+                                <button class="btn btn-secondary close-modal">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                funModal.style.display = 'flex';
+            }
+
+            function reservarEntrada(id) {
+                const item = diversion.find(d => d.id === id);
+                if (!item) return;
+
+                const usuario = JSON.parse(localStorage.getItem('usuario'));
+                if (!usuario) {
+                    alert('Por favor, inicia sesión para realizar una reserva.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                alert(`Reserva iniciada para: ${item.nombre}\nTipo: ${item.tipo}\nPrecio: ${item.precio}\nTe contactaremos para confirmar.`);
+                funModal.style.display = 'none';
+            }
+
+            // Event Listeners
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    filterDiversion();
+                });
+            });
+
+            searchInput.addEventListener('input', filterDiversion);
+
+            // Cerrar modal
+            closeModal.addEventListener('click', () => {
+                funModal.style.display = 'none';
+            });
+
+            funModal.addEventListener('click', (e) => {
+                if (e.target === funModal || e.target.classList.contains('close-modal')) {
+                    funModal.style.display = 'none';
+                }
+            });
+
+            // Estilos adicionales para diversión
+            const style = document.createElement('style');
+            style.textContent = `
+                .category-tabs {
+                    margin-bottom: 2rem;
+                    display: flex;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                }
+                
+                .tab-btn {
+                    padding: 10px 20px;
+                    background: #f0f0f0;
+                    border: none;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-weight: 500;
+                    font-size: 0.9rem;
+                }
+                
+                .tab-btn.active {
+                    background: #e74c3c;
+                    color: white;
+                }
+                
+                .tab-btn:hover:not(.active) {
+                    background: #ddd;
+                }
+                
+                .fun-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                    gap: 2rem;
+                }
+                
+                .fun-card {
+                    background: white;
+                    border-radius: var(--border-radius);
+                    overflow: hidden;
+                    box-shadow: var(--shadow);
+                    transition: var(--transition);
+                }
+                
+                .fun-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+                }
+                
+                .fun-image {
+                    height: 200px;
+                    background-size: cover;
+                    background-position: center;
+                    position: relative;
+                }
+                
+                .fun-type {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    background: rgba(231, 76, 60, 0.9);
+                    color: white;
+                    padding: 5px 15px;
+                    border-radius: 4px;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+                
+                .fun-content {
+                    padding: 1.5rem;
+                }
+                
+                .fun-title {
+                    font-size: 1.3rem;
+                    color: var(--primary-color);
+                    margin-bottom: 0.5rem;
+                }
+                
+                .fun-location {
+                    color: #666;
+                    margin-bottom: 1rem;
+                    font-size: 0.9rem;
+                }
+                
+                .fun-description {
+                    color: #666;
+                    margin-bottom: 1rem;
+                    font-size: 0.95rem;
+                    line-height: 1.5;
+                }
+                
+                .fun-details {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 1rem;
+                    color: #666;
+                    font-size: 0.9rem;
+                }
+                
+                .fun-features {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    margin-bottom: 1rem;
+                }
+                
+                .feature-tag {
+                    background: #f1f8ff;
+                    color: #0366d6;
+                    padding: 4px 12px;
+                    border-radius: 12px;
+                    font-size: 0.8rem;
+                }
+                
+                @media (max-width: 768px) {
+                    .fun-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .category-tabs {
+                        overflow-x: auto;
+                        padding-bottom: 10px;
+                        justify-content: flex-start;
+                    }
+                    
+                    .tab-btn {
+                        white-space: nowrap;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Renderizar diversión inicialmente
+            renderDiversion(diversion);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurantes en Trujillo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-landmark"></i> Trujillo<span>Turismo</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="hoteles.html"><i class="fas fa-hotel"></i> Hoteles</a></li>
+                    <li><a href="restaurantes.html" class="active"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="actividades.html"><i class="fas fa-calendar-alt"></i> Actividades</a></li>
+                    <li><a href="diversion.html"><i class="fas fa-music"></i> Diversión</a></li>
+                    <li><a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a></li>
+                    <li><a href="registro.html" class="register-btn"><i class="fas fa-user-plus"></i> Registrarse</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Restaurantes -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Restaurantes en Trujillo</h2>
+                <p class="section-subtitle">Descubre la exquisita gastronomía trujillana y disfruta de los mejores sabores del norte peruano</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar restaurantes por nombre, tipo de comida o ubicación...">
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="typeFilter">Tipo de Comida:</label>
+                    <select id="typeFilter">
+                        <option value="">Todos</option>
+                        <option value="peruana">Comida Peruana</option>
+                        <option value="marina">Comida Marina</option>
+                        <option value="nortena">Comida Norteña</option>
+                        <option value="internacional">Internacional</option>
+                        <option value="vegetariana">Vegetariana</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceFilter">Precio Promedio:</label>
+                    <select id="priceFilter">
+                        <option value="">Todos</option>
+                        <option value="economico">Económico (S/ 15-40)</option>
+                        <option value="medio">Medio (S/ 40-80)</option>
+                        <option value="alto">Alto (S/ 80+)</option>
+                    </select>
+                </div>
+                <button id="clearFilters" class="btn btn-secondary">Limpiar Filtros</button>
+            </div>
+
+            <div class="items-grid" id="restaurantesGrid">
+                <!-- Los restaurantes se cargarán dinámicamente -->
+            </div>
+
+            <!-- Template para tarjeta de restaurante -->
+            <template id="restauranteTemplate">
+                <div class="item-card">
+                    <div class="item-image" style="background-image: url('{imagen}');"></div>
+                    <div class="item-content">
+                        <h3 class="item-title">{nombre}</h3>
+                        <div class="item-location">
+                            <i class="fas fa-map-marker-alt"></i> {ubicacion}
+                        </div>
+                        <div class="item-rating">
+                            {calificacion}
+                        </div>
+                        <p class="item-description">{descripcion}</p>
+                        <div class="item-features">
+                            <span class="feature-tag">{tipo}</span>
+                            <span class="feature-tag">{precio}</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-primary ver-mas" data-id="{id}">Ver Más</button>
+                            <button class="btn btn-secondary reservar" data-id="{id}">Reservar Mesa</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Modal de Detalles -->
+    <div id="restauranteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detalles del Restaurante</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-landmark"></i> Trujillo Turismo</h3>
+                    <p>Tu guía completa para descubrir la belleza y cultura de Trujillo, Perú.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="hoteles.html">Hoteles</a></li>
+                        <li><a href="restaurantes.html">Restaurantes</a></li>
+                        <li><a href="actividades.html">Actividades</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Trujillo, La Libertad, Perú</p>
+                    <p><i class="fas fa-phone"></i> +51 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@trujilloturismo.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trujillo Turismo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Datos de ejemplo para restaurantes
+        const restaurantes = [
+            {
+                id: 1,
+                nombre: "El Mochica",
+                ubicacion: "Av. Larco 123, Trujillo",
+                descripcion: "Restaurante especializado en comida norteña peruana, famoso por su cabrito a la norteña y su shámbar los domingos.",
+                imagen: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                tipo: "Comida Norteña",
+                precio: "S/ 40 - S/ 80",
+                calificacion: "★★★★★",
+                telefono: "+51 44 222333",
+                horario: "12:00 PM - 11:00 PM",
+                especialidades: ["Cabrito a la Norteña", "Shámbar", "Ceviche de Conchas Negras", "Seco de Cabrito"],
+                calificacionNum: 4.7
+            },
+            {
+                id: 2,
+                nombre: "Marina Restaurante",
+                ubicacion: "Malecón de Huanchaco, Trujillo",
+                descripcion: "Restaurante frente al mar especializado en pescados y mariscos frescos. Vista espectacular al Océano Pacífico.",
+                imagen: "https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                tipo: "Comida Marina",
+                precio: "S/ 50 - S/ 100",
+                calificacion: "★★★★☆",
+                telefono: "+51 44 444555",
+                horario: "11:00 AM - 10:00 PM",
+                especialidades: ["Ceviche Mixto", "Arroz con Mariscos", "Chicharrón de Pescado", "Parihuela"],
+                calificacionNum: 4.5
+            },
+            {
+                id: 3,
+                nombre: "La Trattoria del Centro",
+                ubicacion: "Jr. Pizarro 450, Trujillo",
+                descripcion: "Restaurante italiano ubicado en una casona colonial restaurada. Ambiente romántico ideal para cenas especiales.",
+                imagen: "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                tipo: "Internacional",
+                precio: "S/ 60 - S/ 120",
+                calificacion: "★★★★☆",
+                telefono: "+51 44 666777",
+                horario: "6:00 PM - 12:00 AM",
+                especialidades: ["Lasagna Bolognesa", "Risotto de Mariscos", "Pizza al Horno de Leña", "Tiramisú"],
+                calificacionNum: 4.3
+            },
+            {
+                id: 4,
+                nombre: "Chan Chan Parrilla",
+                ubicacion: "Av. España 890, Trujillo",
+                descripcion: "Parrillada argentina con carnes premium y ambiente familiar. Ideal para amantes de la buena carne.",
+                imagen: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2067&q=80",
+                tipo: "Parrilla",
+                precio: "S/ 45 - S/ 90",
+                calificacion: "★★★★☆",
+                telefono: "+51 44 888999",
+                horario: "12:00 PM - 11:30 PM",
+                especialidades: ["Bife de Chorizo", "Asado de Tira", "Costillas BBQ", "Empanadas Criollas"],
+                calificacionNum: 4.4
+            },
+            {
+                id: 5,
+                nombre: "Green Life Café",
+                ubicacion: "Jr. San Martín 234, Trujillo",
+                descripcion: "Café y restaurante vegetariano/vegano con opciones saludables y orgánicas. Ambiente moderno y acogedor.",
+                imagen: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=2047&q=80",
+                tipo: "Vegetariana",
+                precio: "S/ 25 - S/ 50",
+                calificacion: "★★★★☆",
+                telefono: "+51 44 111222",
+                horario: "8:00 AM - 10:00 PM",
+                especialidades: ["Bowl de Quinoa", "Hamburguesa de Lentejas", "Smoothie Bowl", "Ensalada César Vegana"],
+                calificacionNum: 4.2
+            },
+            {
+                id: 6,
+                nombre: "El Rincón del Sabor",
+                ubicacion: "Mercado Central, Trujillo",
+                descripcion: "Puesto tradicional en el mercado central donde se sirve auténtica comida criolla trujillana a precios populares.",
+                imagen: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1981&q=80",
+                tipo: "Comida Criolla",
+                precio: "S/ 15 - S/ 35",
+                calificacion: "★★★☆☆",
+                telefono: "+51 44 333444",
+                horario: "7:00 AM - 4:00 PM",
+                especialidades: ["Causa Rellena", "Ají de Gallina", "Lomo Saltado", "Papa a la Huancaína"],
+                calificacionNum: 3.9
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const restaurantesGrid = document.getElementById('restaurantesGrid');
+            const template = document.getElementById('restauranteTemplate');
+            const searchInput = document.getElementById('searchInput');
+            const typeFilter = document.getElementById('typeFilter');
+            const priceFilter = document.getElementById('priceFilter');
+            const clearFilters = document.getElementById('clearFilters');
+            const restauranteModal = document.getElementById('restauranteModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const closeModal = document.querySelector('.close-modal');
+
+            function renderRestaurantes(restaurantesArray) {
+                restaurantesGrid.innerHTML = '';
+                restaurantesArray.forEach(restaurante => {
+                    const card = document.createElement('div');
+                    let html = template.innerHTML
+                        .replace(/{id}/g, restaurante.id)
+                        .replace(/{nombre}/g, restaurante.nombre)
+                        .replace(/{ubicacion}/g, restaurante.ubicacion)
+                        .replace(/{descripcion}/g, restaurante.descripcion)
+                        .replace(/{imagen}/g, restaurante.imagen)
+                        .replace(/{tipo}/g, restaurante.tipo)
+                        .replace(/{precio}/g, restaurante.precio)
+                        .replace(/{calificacion}/g, restaurante.calificacion);
+                    
+                    card.innerHTML = html;
+                    card.classList.add('animate-card');
+                    restaurantesGrid.appendChild(card);
+                });
+
+                // Agregar event listeners
+                document.querySelectorAll('.ver-mas').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const restauranteId = parseInt(this.getAttribute('data-id'));
+                        showRestauranteDetails(restauranteId);
+                    });
+                });
+
+                document.querySelectorAll('.reservar').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const restauranteId = parseInt(this.getAttribute('data-id'));
+                        reservarMesa(restauranteId);
+                    });
+                });
+            }
+
+            function filterRestaurantes() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const type = typeFilter.value;
+                const price = priceFilter.value;
+
+                let filtered = restaurantes.filter(restaurante => {
+                    const matchesSearch = restaurante.nombre.toLowerCase().includes(searchTerm) ||
+                                         restaurante.ubicacion.toLowerCase().includes(searchTerm) ||
+                                         restaurante.descripcion.toLowerCase().includes(searchTerm) ||
+                                         restaurante.tipo.toLowerCase().includes(searchTerm);
+
+                    const matchesType = !type || 
+                                      restaurante.tipo.toLowerCase().includes(type);
+
+                    const matchesPrice = !price ||
+                                       (price === 'economico' && restaurante.precio.includes('15 - S/ 35')) ||
+                                       (price === 'medio' && (restaurante.precio.includes('25 - S/ 50') || restaurante.precio.includes('40 - S/ 80') || restaurante.precio.includes('45 - S/ 90'))) ||
+                                       (price === 'alto' && (restaurante.precio.includes('50 - S/ 100') || restaurante.precio.includes('60 - S/ 120')));
+
+                    return matchesSearch && matchesType && matchesPrice;
+                });
+
+                renderRestaurantes(filtered);
+            }
+
+            function showRestauranteDetails(id) {
+                const restaurante = restaurantes.find(r => r.id === id);
+                if (!restaurante) return;
+
+                modalTitle.textContent = restaurante.nombre;
+                
+                let especialidadesHTML = restaurante.especialidades.map(especialidad => 
+                    `<span class="feature-tag">${especialidad}</span>`
+                ).join('');
+
+                modalContent.innerHTML = `
+                    <div class="restaurante-details">
+                        <div class="detail-image" style="background-image: url('${restaurante.imagen}'); height: 250px; border-radius: 8px; margin-bottom: 20px;"></div>
+                        <div class="detail-info">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h3>${restaurante.nombre}</h3>
+                                <div class="rating-badge">
+                                    ${restaurante.calificacion} <span style="color: #f39c12;">${restaurante.calificacionNum}</span>
+                                </div>
+                            </div>
+                            <p><strong><i class="fas fa-map-marker-alt"></i> Ubicación:</strong> ${restaurante.ubicacion}</p>
+                            <p><strong><i class="fas fa-utensils"></i> Tipo de Comida:</strong> ${restaurante.tipo}</p>
+                            <p><strong><i class="fas fa-money-bill-wave"></i> Precio Promedio:</strong> ${restaurante.precio}</p>
+                            <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> ${restaurante.telefono}</p>
+                            <p><strong><i class="fas fa-clock"></i> Horario:</strong> ${restaurante.horario}</p>
+                            <p style="margin-top: 15px;"><strong>Descripción:</strong></p>
+                            <p>${restaurante.descripcion}</p>
+                            <p style="margin-top: 15px;"><strong>Especialidades:</strong></p>
+                            <div class="especialidades-grid" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                                ${especialidadesHTML}
+                            </div>
+                            <div style="margin-top: 25px; display: flex; gap: 10px;">
+                                <button class="btn btn-primary" onclick="reservarMesa(${restaurante.id})">Reservar Mesa</button>
+                                <button class="btn btn-secondary close-modal">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                restauranteModal.style.display = 'flex';
+            }
+
+            function reservarMesa(id) {
+                const restaurante = restaurantes.find(r => r.id === id);
+                if (!restaurante) return;
+
+                const usuario = JSON.parse(localStorage.getItem('usuario'));
+                if (!usuario) {
+                    alert('Por favor, inicia sesión para realizar una reserva.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const fecha = prompt('Ingrese la fecha de reserva (DD/MM/AAAA):');
+                const hora = prompt('Ingrese la hora de reserva (HH:MM):');
+                const personas = prompt('¿Para cuántas personas?:');
+
+                if (fecha && hora && personas) {
+                    alert(`Reserva confirmada en ${restaurante.nombre}\nFecha: ${fecha}\nHora: ${hora}\nPersonas: ${personas}\nNos vemos pronto!`);
+                    restauranteModal.style.display = 'none';
+                }
+            }
+
+            // Event Listeners
+            searchInput.addEventListener('input', filterRestaurantes);
+            typeFilter.addEventListener('change', filterRestaurantes);
+            priceFilter.addEventListener('change', filterRestaurantes);
+            clearFilters.addEventListener('click', function() {
+                searchInput.value = '';
+                typeFilter.value = '';
+                priceFilter.value = '';
+                renderRestaurantes(restaurantes);
+            });
+
+            // Cerrar modal
+            closeModal.addEventListener('click', () => {
+                restauranteModal.style.display = 'none';
+            });
+
+            restauranteModal.addEventListener('click', (e) => {
+                if (e.target === restauranteModal || e.target.classList.contains('close-modal')) {
+                    restauranteModal.style.display = 'none';
+                }
+            });
+
+            // Renderizar restaurantes inicialmente
+            renderRestaurantes(restaurantes);
+        });
+    </script>
+</body>
+</html>

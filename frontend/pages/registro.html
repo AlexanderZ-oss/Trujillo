@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse - Trujillo Turismo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-box animate-fade-in">
+            <div class="auth-header">
+                <h2><i class="fas fa-user-plus"></i> Crear Cuenta</h2>
+                <p>Regístrate para acceder a todas las funcionalidades de Trujillo Turismo</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre"><i class="fas fa-user"></i> Nombres</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tus nombres" required>
+                        <div class="error-message" id="nombreError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="apellido"><i class="fas fa-user"></i> Apellidos</label>
+                        <input type="text" id="apellido" name="apellido" placeholder="Tus apellidos" required>
+                        <div class="error-message" id="apellidoError"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    <div class="error-message" id="emailError"></div>
+                    <small class="form-help">Debe terminar en .com</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono"><i class="fas fa-phone"></i> Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+51 987 654 321">
+                    <div class="error-message" id="telefonoError"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+                        <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword"><i class="fas fa-lock"></i> Confirmar Contraseña</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repite tu contraseña" required>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaNacimiento"><i class="fas fa-birthday-cake"></i> Fecha de Nacimiento</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+                    <div class="error-message" id="fechaError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terminos" required>
+                        <span>Acepto los <a href="#" class="terms-link">Términos y Condiciones</a> y la <a href="#" class="terms-link">Política de Privacidad</a></span>
+                    </label>
+                    <div class="error-message" id="terminosError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="newsletter">
+                        <span>Deseo recibir información sobre eventos y ofertas especiales</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta
+                </button>
+
+                <div class="auth-divider">
+                    <span>o registrarse con</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-btn google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+                    <p><a href="../index.html"><i class="fas fa-home"></i> Volver al inicio</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Términos y Condiciones -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Términos y Condiciones</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>1. Aceptación de los Términos</h3>
+                <p>Al registrarte en Trujillo Turismo, aceptas cumplir con estos términos y condiciones...</p>
+                
+                <h3>2. Uso del Servicio</h3>
+                <p>El servicio es para uso personal y no comercial...</p>
+                
+                <h3>3. Privacidad</h3>
+                <p>Respetamos tu privacidad y protegemos tus datos personales...</p>
+                
+                <h3>4. Responsabilidades del Usuario</h3>
+                <p>Eres responsable de mantener la confidencialidad de tu cuenta...</p>
+                
+                <h3>5. Modificaciones</h3>
+                <p>Nos reservamos el derecho de modificar estos términos en cualquier momento...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary close-modal">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            const termsModal = document.getElementById('termsModal');
+            const termsLinks = document.querySelectorAll('.terms-link');
+            const closeModal = document.querySelectorAll('.close-modal');
+
+            // Validación de email
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email) && email.endsWith('.com');
+            }
+
+            // Validación de contraseña
+            function validatePassword(password) {
+                return password.length >= 6;
+            }
+
+            // Validación de teléfono
+            function validatePhone(phone) {
+                if (!phone) return true; // Opcional
+                const re = /^[\d\s\+\-\(\)]{10,15}$/;
+                return re.test(phone);
+            }
+
+            // Validación de fecha de nacimiento
+            function validateBirthDate(date) {
+                const birthDate = new Date(date);
+                const today = new Date();
+                const age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    return age - 1;
+                }
+                return age;
+            }
+
+            // Mostrar modal de términos
+            termsLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    termsModal.style.display = 'flex';
+                });
+            });
+
+            // Cerrar modales
+            closeModal.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    termsModal.style.display = 'none';
+                });
+            });
+
+            termsModal.addEventListener('click', function(e) {
+                if (e.target === termsModal) {
+                    termsModal.style.display = 'none';
+                }
+            });
+
+            // Envío del formulario de registro
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nombre = document.getElementById('nombre').value;
+                const apellido = document.getElementById('apellido').value;
+                const email = document.getElementById('email').value;
+                const telefono = document.getElementById('telefono').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const fechaNacimiento = document.getElementById('fechaNacimiento').value;
+                const terminos = document.getElementById('terminos').checked;
+                const newsletter = document.getElementById('newsletter').checked;
+                
+                let isValid = true;
+                
+                // Validar nombres
+                if (nombre.trim().length < 2) {
+                    document.getElementById('nombreError').textContent = 'El nombre debe tener al menos 2 caracteres';
+                    isValid = false;
+                } else {
+                    document.getElementById('nombreError').textContent = '';
+                }
+                
+                // Validar apellidos
+                if (apellido.trim().length < 2) {
+                    document.getElementById('apellidoError').textContent = 'El apellido debe tener al menos 2 caracteres';
+                    isValid = false;
+                } else {
+                    document.getElementById('apellidoError').textContent = '';
+                }
+                
+                // Validar email
+                if (!validateEmail(email)) {
+                    document.getElementById('emailError').textContent = 'Ingresa un correo válido que termine en .com';
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').textContent = '';
+                }
+                
+                // Validar teléfono
+                if (!validatePhone(telefono)) {
+                    document.getElementById('telefonoError').textContent = 'Ingresa un teléfono válido';
+                    isValid = false;
+                } else {
+                    document.getElementById('telefonoError').textContent = '';
+                }
+                
+                // Validar contraseña
+                if (!validatePassword(password)) {
+                    document.getElementById('passwordError').textContent = 'La contraseña debe tener al menos 6 caracteres';
+                    isValid = false;
+                } else {
+                    document.getElementById('passwordError').textContent = '';
+                }
+                
+                // Validar confirmación de contraseña
+                if (password !== confirmPassword) {
+                    document.getElementById('confirmPasswordError').textContent = 'Las contraseñas no coinciden';
+                    isValid = false;
+                } else {
+                    document.getElementById('confirmPasswordError').textContent = '';
+                }
+                
+                // Validar fecha de nacimiento
+                const age = validateBirthDate(fechaNacimiento);
+                if (age < 13) {
+                    document.getElementById('fechaError').textContent = 'Debes tener al menos 13 años para registrarte';
+                    isValid = false;
+                } else if (age > 120) {
+                    document.getElementById('fechaError').textContent = 'Fecha de nacimiento inválida';
+                    isValid = false;
+                } else {
+                    document.getElementById('fechaError').textContent = '';
+                }
+                
+                // Validar términos
+                if (!terminos) {
+                    document.getElementById('terminosError').textContent = 'Debes aceptar los términos y condiciones';
+                    isValid = false;
+                } else {
+                    document.getElementById('terminosError').textContent = '';
+                }
+                
+                if (isValid) {
+                    // Aquí normalmente harías una petición al backend
+                    // Por ahora simulamos un registro exitoso
+                    
+                    const usuario = {
+                        id: Date.now(),
+                        nombre: nombre + ' ' + apellido,
+                        email: email,
+                        telefono: telefono,
+                        fechaNacimiento: fechaNacimiento,
+                        fechaRegistro: new Date().toISOString(),
+                        newsletter: newsletter,
+                        rol: 'usuario'
+                    };
+                    
+                    // Guardar en localStorage (simulación)
+                    localStorage.setItem('usuario', JSON.stringify(usuario));
+                    
+                    // Mostrar mensaje de éxito
+                    const submitBtn = registerForm.querySelector('.auth-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡Registro exitoso!';
+                    submitBtn.style.backgroundColor = '#27ae60';
+                    
+                    // Redirigir después de 2 segundos
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                }
+            });
+
+            // Registro con Google
+            document.querySelector('.social-btn.google').addEventListener('click', function() {
+                alert('Función de registro con Google en desarrollo');
+            });
+
+            // Registro con Facebook
+            document.querySelector('.social-btn.facebook').addEventListener('click', function() {
+                alert('Función de registro con Facebook en desarrollo');
+            });
+
+            // Estilos adicionales
+            const style = document.createElement('style');
+            style.textContent = `
+                .auth-page .auth-container {
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 2rem;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                }
+                
+                .auth-box {
+                    background: white;
+                    padding: 3rem;
+                    border-radius: 15px;
+                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+                    width: 100%;
+                    max-width: 500px;
+                }
+                
+                .form-row {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 1rem;
+                }
+                
+                .form-help {
+                    display: block;
+                    margin-top: 5px;
+                    color: #666;
+                    font-size: 0.85rem;
+                }
+                
+                .terms-link {
+                    color: #3498db;
+                    text-decoration: none;
+                }
+                
+                .terms-link:hover {
+                    text-decoration: underline;
+                }
+                
+                .modal-body {
+                    max-height: 400px;
+                    overflow-y: auto;
+                    padding: 1rem 0;
+                }
+                
+                .modal-body h3 {
+                    color: #2c3e50;
+                    margin: 1rem 0 0.5rem 0;
+                    font-size: 1.1rem;
+                }
+                
+                .modal-body p {
+                    color: #666;
+                    margin-bottom: 1rem;
+                    line-height: 1.5;
+                }
+                
+                .modal-footer {
+                    margin-top: 1rem;
+                    text-align: right;
+                }
+                
+                @media (max-width: 768px) {
+                    .form-row {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .auth-box {
+                        padding: 2rem;
+                    }
+                }
+                
+                @media (max-width: 480px) {
+                    .auth-box {
+                        padding: 1.5rem;
+                    }
+                    
+                    .social-login {
+                        flex-direction: column;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

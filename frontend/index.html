@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trujillo Turismo - Inicio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="index-page">
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header y Navegación -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-landmark"></i> Trujillo<span>Turismo</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="pages/hoteles.html"><i class="fas fa-hotel"></i> Hoteles</a></li>
+                    <li><a href="pages/restaurantes.html"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="pages/actividades.html"><i class="fas fa-calendar-alt"></i> Actividades</a></li>
+                    <li><a href="pages/diversion.html"><i class="fas fa-music"></i> Diversión</a></li>
+                    <li><a href="pages/login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a></li>
+                    <li><a href="pages/registro.html" class="register-btn"><i class="fas fa-user-plus"></i> Registrarse</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1585506936726-83fda8d370d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2 class="hero-title animate-fade-up">Descubre la Ciudad de la Eterna Primavera</h2>
+                        <p class="hero-subtitle animate-fade-up-delay">Trujillo, cuna de la marinera y capital de la cultura peruana</p>
+                        <div class="hero-buttons animate-fade-up-delay-2">
+                            <a href="pages/registro.html" class="btn btn-primary">Explorar Ahora</a>
+                            <a href="#about" class="btn btn-secondary">Conoce Más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Sección Acerca de -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sobre Trujillo</h2>
+                <p class="section-subtitle">La capital de la marinera y joya del norte peruano</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-card animate-card">
+                    <div class="about-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Visión</h3>
+                    <p>Ser el principal destino turístico del norte peruano, reconocido por nuestra rica herencia cultural, servicios de calidad y compromiso con el desarrollo sostenible.</p>
+                </div>
+                
+                <div class="about-card animate-card-delay">
+                    <div class="about-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>Misión</h3>
+                    <p>Promover y difundir los atractivos turísticos de Trujillo, ofreciendo información completa y actualizada para mejorar la experiencia de visitantes nacionales e internacionales.</p>
+                </div>
+                
+                <div class="about-card animate-card-delay-2">
+                    <div class="about-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Valores</h3>
+                    <p>Autenticidad cultural, excelencia en servicio, sostenibilidad ambiental, innovación constante y pasión por nuestra identidad trujillana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Atracciones Destacadas -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Atracciones Destacadas</h2>
+                <p class="section-subtitle">Descubre lo mejor que Trujillo tiene para ofrecer</p>
+            </div>
+            
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1585506728543-8928c6b13d02?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="featured-overlay">
+                            <h3>Chan Chan</h3>
+                            <p>Ciudad de barro más grande de América</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1585506936726-83fda8d370d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="featured-overlay">
+                            <h3>Huacas del Sol y la Luna</h3>
+                            <p>Templos Moche impresionantes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="featured-overlay">
+                            <h3>Plaza de Armas</h3>
+                            <p>Corazón de la ciudad colonial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-landmark"></i> Trujillo Turismo</h3>
+                    <p>Tu guía completa para descubrir la belleza y cultura de Trujillo, Perú.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="pages/hoteles.html">Hoteles</a></li>
+                        <li><a href="pages/restaurantes.html">Restaurantes</a></li>
+                        <li><a href="pages/actividades.html">Actividades</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Trujillo, La Libertad, Perú</p>
+                    <p><i class="fas fa-phone"></i> +51 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@trujilloturismo.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trujillo Turismo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoteles en Trujillo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-landmark"></i> Trujillo<span>Turismo</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="hoteles.html" class="active"><i class="fas fa-hotel"></i> Hoteles</a></li>
+                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="actividades.html"><i class="fas fa-calendar-alt"></i> Actividades</a></li>
+                    <li><a href="diversion.html"><i class="fas fa-music"></i> Diversión</a></li>
+                    <li><a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a></li>
+                    <li><a href="registro.html" class="register-btn"><i class="fas fa-user-plus"></i> Registrarse</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Hoteles -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Hoteles en Trujillo</h2>
+                <p class="section-subtitle">Encuentra el alojamiento perfecto para tu estadía en la Ciudad de la Eterna Primavera</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar hoteles por nombre, ubicación o características...">
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Categoría:</label>
+                    <select id="categoryFilter">
+                        <option value="">Todas</option>
+                        <option value="5-star">5 Estrellas</option>
+                        <option value="4-star">4 Estrellas</option>
+                        <option value="3-star">3 Estrellas</option>
+                        <option value="boutique">Boutique</option>
+                        <option value="economico">Económico</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceFilter">Precio:</label>
+                    <select id="priceFilter">
+                        <option value="">Todos</option>
+                        <option value="economico">Económico (S/ 100-200)</option>
+                        <option value="medio">Medio (S/ 200-400)</option>
+                        <option value="alto">Alto (S/ 400+)</option>
+                    </select>
+                </div>
+                <button id="clearFilters" class="btn btn-secondary">Limpiar Filtros</button>
+            </div>
+
+            <div class="items-grid" id="hotelesGrid">
+                <!-- Los hoteles se cargarán dinámicamente desde JavaScript -->
+            </div>
+
+            <!-- Template para tarjeta de hotel -->
+            <template id="hotelTemplate">
+                <div class="item-card">
+                    <div class="item-image" style="background-image: url('{imagen}');"></div>
+                    <div class="item-content">
+                        <h3 class="item-title">{nombre}</h3>
+                        <div class="item-location">
+                            <i class="fas fa-map-marker-alt"></i> {ubicacion}
+                        </div>
+                        <div class="item-rating">
+                            {estrellas}
+                        </div>
+                        <p class="item-description">{descripcion}</p>
+                        <div class="item-features">
+                            <span class="feature-tag">{categoria}</span>
+                            <span class="feature-tag">{precio}</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-primary ver-mas" data-id="{id}">Ver Detalles</button>
+                            <button class="btn btn-secondary reservar" data-id="{id}">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Modal de Detalles -->
+    <div id="hotelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detalles del Hotel</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-landmark"></i> Trujillo Turismo</h3>
+                    <p>Tu guía completa para descubrir la belleza y cultura de Trujillo, Perú.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="hoteles.html">Hoteles</a></li>
+                        <li><a href="restaurantes.html">Restaurantes</a></li>
+                        <li><a href="actividades.html">Actividades</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Trujillo, La Libertad, Perú</p>
+                    <p><i class="fas fa-phone"></i> +51 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@trujilloturismo.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trujillo Turismo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/galeria.js"></script>
+    <script>
+        // Datos de ejemplo para hoteles
+        const hoteles = [
+            {
+                id: 1,
+                nombre: "Hotel Libertador Trujillo",
+                ubicacion: "Centro Histórico, Trujillo",
+                descripcion: "Hotel de lujo ubicado en el corazón del centro histórico, con vista a la Plaza de Armas. Ofrece habitaciones elegantemente decoradas, spa y piscina climatizada.",
+                imagen: "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "5 Estrellas",
+                precio: "S/ 450 - S/ 800",
+                estrellas: "★★★★★",
+                telefono: "+51 44 232741",
+                email: "reservas@libertadortrujillo.com",
+                servicios: ["Wi-Fi Gratis", "Piscina", "Spa", "Restaurante", "Estacionamiento", "Gimnasio"],
+                calificacion: 4.8
+            },
+            {
+                id: 2,
+                nombre: "Costa del Sol Wyndham Trujillo",
+                ubicacion: "Av. Los Incas 270, Trujillo",
+                descripcion: "Moderno hotel de negocios con excelentes instalaciones para eventos corporativos y convenciones. Habitaciones amplias con todas las comodidades.",
+                imagen: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "4 Estrellas",
+                precio: "S/ 320 - S/ 550",
+                estrellas: "★★★★☆",
+                telefono: "+51 44 485050",
+                email: "trujillo@costadelsolperu.com",
+                servicios: ["Wi-Fi Gratis", "Business Center", "Restaurante", "Bar", "Estacionamiento", "Salas de Reuniones"],
+                calificacion: 4.5
+            },
+            {
+                id: 3,
+                nombre: "Hotel Gran Bolívar",
+                ubicacion: "Jr. Independencia 572, Trujillo",
+                descripcion: "Hotel histórico con arquitectura colonial, ubicado cerca de los principales atractivos turísticos. Ambiente cálido y servicio personalizado.",
+                imagen: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2060&q=80",
+                categoria: "Boutique",
+                precio: "S/ 280 - S/ 450",
+                estrellas: "★★★★☆",
+                telefono: "+51 44 222090",
+                email: "info@granbolivartrujillo.com",
+                servicios: ["Wi-Fi Gratis", "Desayuno Incluido", "Room Service", "Terraza", "Servicio de Lavandería"],
+                calificacion: 4.3
+            },
+            {
+                id: 4,
+                nombre: "Hotel El Gran Marqués",
+                ubicacion: "Av. España 1450, Trujillo",
+                descripcion: "Hotel familiar con ambiente acogedor y ubicación estratégica para visitar las huacas Moche. Ideal para viajeros con presupuesto moderado.",
+                imagen: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "3 Estrellas",
+                precio: "S/ 180 - S/ 300",
+                estrellas: "★★★☆☆",
+                telefono: "+51 44 203090",
+                email: "reservas@granmarques.com",
+                servicios: ["Wi-Fi Gratis", "Desayuno", "Estacionamiento", "Servicio de Taxi", "Recepción 24h"],
+                calificacion: 4.0
+            },
+            {
+                id: 5,
+                nombre: "Hotel Bracamonte",
+                ubicacion: "Jr. Independencia 441, Trujillo",
+                descripcion: "Pequeño hotel boutique en casona colonial restaurada. Ambiente íntimo y romántico, perfecto para parejas y viajeros que buscan autenticidad.",
+                imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2067&q=80",
+                categoria: "Boutique",
+                precio: "S/ 350 - S/ 600",
+                estrellas: "★★★★☆",
+                telefono: "+51 44 261712",
+                email: "contacto@hotelbracamonte.com",
+                servicios: ["Wi-Fi Gratis", "Patio Colonial", "Biblioteca", "Servicio de Tours", "Desayuno Gourmet"],
+                calificacion: 4.6
+            },
+            {
+                id: 6,
+                nombre: "Hostal Colonial",
+                ubicacion: "Jr. Pizarro 728, Trujillo",
+                descripcion: "Hostal económico con excelente ubicación en el centro histórico. Perfecto para mochileros y viajeros jóvenes que buscan buena relación calidad-precio.",
+                imagen: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2058&q=80",
+                categoria: "Económico",
+                precio: "S/ 80 - S/ 150",
+                estrellas: "★★★☆☆",
+                telefono: "+51 44 258161",
+                email: "hostalcolonial@hotmail.com",
+                servicios: ["Wi-Fi Gratis", "Cocina Compartida", "Lockers", "Lavandería", "Terraza Comunitaria"],
+                calificacion: 3.8
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const hotelesGrid = document.getElementById('hotelesGrid');
+            const template = document.getElementById('hotelTemplate');
+            const searchInput = document.getElementById('searchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const priceFilter = document.getElementById('priceFilter');
+            const clearFilters = document.getElementById('clearFilters');
+            const hotelModal = document.getElementById('hotelModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const closeModal = document.querySelector('.close-modal');
+
+            function renderHoteles(hotelesArray) {
+                hotelesGrid.innerHTML = '';
+                hotelesArray.forEach(hotel => {
+                    const card = document.createElement('div');
+                    let html = template.innerHTML
+                        .replace(/{id}/g, hotel.id)
+                        .replace(/{nombre}/g, hotel.nombre)
+                        .replace(/{ubicacion}/g, hotel.ubicacion)
+                        .replace(/{descripcion}/g, hotel.descripcion)
+                        .replace(/{imagen}/g, hotel.imagen)
+                        .replace(/{categoria}/g, hotel.categoria)
+                        .replace(/{precio}/g, hotel.precio)
+                        .replace(/{estrellas}/g, hotel.estrellas);
+                    
+                    card.innerHTML = html;
+                    card.classList.add('animate-card');
+                    hotelesGrid.appendChild(card);
+                });
+
+                // Agregar event listeners a los botones
+                document.querySelectorAll('.ver-mas').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const hotelId = parseInt(this.getAttribute('data-id'));
+                        showHotelDetails(hotelId);
+                    });
+                });
+
+                document.querySelectorAll('.reservar').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const hotelId = parseInt(this.getAttribute('data-id'));
+                        reservarHotel(hotelId);
+                    });
+                });
+            }
+
+            function filterHoteles() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const category = categoryFilter.value;
+                const price = priceFilter.value;
+
+                let filtered = hoteles.filter(hotel => {
+                    const matchesSearch = hotel.nombre.toLowerCase().includes(searchTerm) ||
+                                        hotel.ubicacion.toLowerCase().includes(searchTerm) ||
+                                        hotel.descripcion.toLowerCase().includes(searchTerm) ||
+                                        hotel.categoria.toLowerCase().includes(searchTerm);
+
+                    const matchesCategory = !category || 
+                                          (category === '5-star' && hotel.categoria.includes('5')) ||
+                                          (category === '4-star' && hotel.categoria.includes('4')) ||
+                                          (category === '3-star' && hotel.categoria.includes('3')) ||
+                                          (category === 'boutique' && hotel.categoria.toLowerCase().includes('boutique')) ||
+                                          (category === 'economico' && hotel.categoria.toLowerCase().includes('econ'));
+
+                    const matchesPrice = !price ||
+                                       (price === 'economico' && hotel.precio.includes('80 - S/ 150')) ||
+                                       (price === 'medio' && (hotel.precio.includes('180 - S/ 300') || hotel.precio.includes('280 - S/ 450'))) ||
+                                       (price === 'alto' && (hotel.precio.includes('320 - S/ 550') || hotel.precio.includes('350 - S/ 600') || hotel.precio.includes('450 - S/ 800')));
+
+                    return matchesSearch && matchesCategory && matchesPrice;
+                });
+
+                renderHoteles(filtered);
+            }
+
+            function showHotelDetails(id) {
+                const hotel = hoteles.find(h => h.id === id);
+                if (!hotel) return;
+
+                modalTitle.textContent = hotel.nombre;
+                
+                let serviciosHTML = hotel.servicios.map(servicio => 
+                    `<span class="feature-tag">${servicio}</span>`
+                ).join('');
+
+                modalContent.innerHTML = `
+                    <div class="hotel-details">
+                        <div class="detail-image" style="background-image: url('${hotel.imagen}'); height: 300px; border-radius: 8px; margin-bottom: 20px;"></div>
+                        <div class="detail-info">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h3>${hotel.nombre}</h3>
+                                <div class="rating-badge">
+                                    ${hotel.estrellas} <span style="color: #f39c12;">${hotel.calificacion}</span>
+                                </div>
+                            </div>
+                            <p><strong><i class="fas fa-map-marker-alt"></i> Ubicación:</strong> ${hotel.ubicacion}</p>
+                            <p><strong><i class="fas fa-tag"></i> Categoría:</strong> ${hotel.categoria}</p>
+                            <p><strong><i class="fas fa-money-bill-wave"></i> Precio:</strong> ${hotel.precio} por noche</p>
+                            <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> ${hotel.telefono}</p>
+                            <p><strong><i class="fas fa-envelope"></i> Email:</strong> ${hotel.email}</p>
+                            <p style="margin-top: 15px;"><strong>Descripción:</strong></p>
+                            <p>${hotel.descripcion}</p>
+                            <p style="margin-top: 15px;"><strong>Servicios incluidos:</strong></p>
+                            <div class="services-grid" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                                ${serviciosHTML}
+                            </div>
+                            <div style="margin-top: 25px; display: flex; gap: 10px;">
+                                <button class="btn btn-primary" onclick="reservarHotel(${hotel.id})">Reservar Ahora</button>
+                                <button class="btn btn-secondary close-modal">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                hotelModal.style.display = 'flex';
+            }
+
+            function reservarHotel(id) {
+                const hotel = hoteles.find(h => h.id === id);
+                if (!hotel) return;
+
+                // Verificar si el usuario está logueado
+                const usuario = JSON.parse(localStorage.getItem('usuario'));
+                if (!usuario) {
+                    alert('Por favor, inicia sesión para realizar una reserva.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Aquí normalmente se haría una petición al backend
+                alert(`Reserva iniciada para ${hotel.nombre}\nPrecio: ${hotel.precio}\nNos contactaremos contigo pronto.`);
+                hotelModal.style.display = 'none';
+            }
+
+            // Event Listeners
+            searchInput.addEventListener('input', filterHoteles);
+            categoryFilter.addEventListener('change', filterHoteles);
+            priceFilter.addEventListener('change', filterHoteles);
+            clearFilters.addEventListener('click', function() {
+                searchInput.value = '';
+                categoryFilter.value = '';
+                priceFilter.value = '';
+                renderHoteles(hoteles);
+            });
+
+            // Cerrar modal
+            closeModal.addEventListener('click', () => {
+                hotelModal.style.display = 'none';
+            });
+
+            hotelModal.addEventListener('click', (e) => {
+                if (e.target === hotelModal || e.target.classList.contains('close-modal')) {
+                    hotelModal.style.display = 'none';
+                }
+            });
+
+            // Renderizar hoteles inicialmente
+            renderHoteles(hoteles);
+        });
+    </script>
+</body>
+</html>

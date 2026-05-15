@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Trujillo Turismo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-box animate-fade-in">
+            <div class="auth-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h2>
+                <p>Ingresa a tu cuenta para acceder a todas las funcionalidades</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Tu contraseña" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="form-group form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Recordar mi sesión</span>
+                    </label>
+                    <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+
+                <div class="auth-divider">
+                    <span>o continuar con</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-btn google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>¿No tienes una cuenta? <a href="registro.html">Regístrate aquí</a></p>
+                    <p><a href="../index.html"><i class="fas fa-home"></i> Volver al inicio</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Restablecer Contraseña -->
+    <div id="resetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Restablecer Contraseña</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="resetForm">
+                <div class="form-group">
+                    <label for="resetEmail">Correo Electrónico</label>
+                    <input type="email" id="resetEmail" required>
+                </div>
+                <button type="submit" class="auth-btn">Enviar Enlace</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const resetModal = document.getElementById('resetModal');
+            const resetForm = document.getElementById('resetForm');
+            const forgotPassword = document.querySelector('.forgot-password');
+            const closeModal = document.querySelector('.close-modal');
+
+            // Validación de email
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email) && email.endsWith('.com');
+            }
+
+            // Validación de contraseña
+            function validatePassword(password) {
+                return password.length >= 6;
+            }
+
+            // Mostrar/ocultar modal de restablecimiento
+            forgotPassword.addEventListener('click', function(e) {
+                e.preventDefault();
+                resetModal.style.display = 'flex';
+            });
+
+            closeModal.addEventListener('click', function() {
+                resetModal.style.display = 'none';
+            });
+
+            resetModal.addEventListener('click', function(e) {
+                if (e.target === resetModal) {
+                    resetModal.style.display = 'none';
+                }
+            });
+
+            // Envío del formulario de restablecimiento
+            resetForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('resetEmail').value;
+                
+                if (validateEmail(email)) {
+                    alert(`Se ha enviado un enlace de restablecimiento a: ${email}`);
+                    resetModal.style.display = 'none';
+                } else {
+                    alert('Por favor, ingresa un correo válido que termine en .com');
+                }
+            });
+
+            // Envío del formulario de login
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                let isValid = true;
+                
+                // Validar email
+                if (!validateEmail(email)) {
+                    document.getElementById('emailError').textContent = 'Ingresa un correo válido que termine en .com';
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').textContent = '';
+                }
+                
+                // Validar contraseña
+                if (!validatePassword(password)) {
+                    document.getElementById('passwordError').textContent = 'La contraseña debe tener al menos 6 caracteres';
+                    isValid = false;
+                } else {
+                    document.getElementById('passwordError').textContent = '';
+                }
+                
+                if (isValid) {
+                    // Aquí normalmente harías una petición al backend
+                    // Por ahora simulamos un login exitoso
+                    
+                    const usuario = {
+                        id: 1,
+                        nombre: 'Usuario Demo',
+                        email: email,
+                        rol: 'usuario', // o 'admin'
+                        fechaRegistro: new Date().toISOString()
+                    };
+                    
+                    // Guardar en localStorage
+                    localStorage.setItem('usuario', JSON.stringify(usuario));
+                    if (rememberMe) {
+                        localStorage.setItem('rememberMe', 'true');
+                    }
+                    
+                    // Mostrar mensaje de éxito
+                    const submitBtn = loginForm.querySelector('.auth-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡Inicio exitoso!';
+                    submitBtn.style.backgroundColor = '#27ae60';
+                    
+                    // Redirigir después de 1 segundo
+                    setTimeout(() => {
+                        // Verificar si es administrador
+                        if (email.includes('admin')) {
+                            window.location.href = '../admin/admin.html';
+                        } else {
+                            window.location.href = '../index.html';
+                        }
+                    }, 1000);
+                }
+            });
+
+            // Login con Google
+            document.querySelector('.social-btn.google').addEventListener('click', function() {
+                alert('Función de login con Google en desarrollo');
+            });
+
+            // Login con Facebook
+            document.querySelector('.social-btn.facebook').addEventListener('click', function() {
+                alert('Función de login con Facebook en desarrollo');
+            });
+
+            // Verificar si hay sesión recordada
+            const rememberMe = localStorage.getItem('rememberMe');
+            if (rememberMe === 'true') {
+                const savedUser = localStorage.getItem('usuario');
+                if (savedUser) {
+                    // Auto-redirigir si hay sesión guardada
+                    const user = JSON.parse(savedUser);
+                    if (user.email.includes('admin')) {
+                        window.location.href = '../admin/admin.html';
+                    } else {
+                        window.location.href = '../index.html';
+                    }
+                }
+            }
+
+            // Estilos adicionales
+            const style = document.createElement('style');
+            style.textContent = `
+                .auth-page .auth-container {
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 2rem;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                }
+                
+                .auth-box {
+                    background: white;
+                    padding: 3rem;
+                    border-radius: 15px;
+                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+                    width: 100%;
+                    max-width: 450px;
+                }
+                
+                .auth-header {
+                    text-align: center;
+                    margin-bottom: 2rem;
+                }
+                
+                .auth-header h2 {
+                    color: #2c3e50;
+                    margin-bottom: 0.5rem;
+                    font-size: 1.8rem;
+                }
+                
+                .auth-header p {
+                    color: #666;
+                    font-size: 0.95rem;
+                }
+                
+                .form-group {
+                    margin-bottom: 1.5rem;
+                }
+                
+                .form-group label {
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    color: #2c3e50;
+                    font-weight: 500;
+                }
+                
+                .form-group input {
+                    width: 100%;
+                    padding: 0.8rem 1rem;
+                    border: 2px solid #ddd;
+                    border-radius: 8px;
+                    font-size: 1rem;
+                    transition: all 0.3s ease;
+                }
+                
+                .form-group input:focus {
+                    outline: none;
+                    border-color: #3498db;
+                    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+                }
+                
+                .error-message {
+                    color: #e74c3c;
+                    font-size: 0.85rem;
+                    margin-top: 5px;
+                    min-height: 20px;
+                }
+                
+                .form-options {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 1.5rem;
+                }
+                
+                .checkbox-label {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    cursor: pointer;
+                }
+                
+                .checkbox-label input {
+                    width: auto;
+                }
+                
+                .forgot-password {
+                    color: #3498db;
+                    text-decoration: none;
+                    font-size: 0.9rem;
+                }
+                
+                .forgot-password:hover {
+                    text-decoration: underline;
+                }
+                
+                .auth-btn {
+                    width: 100%;
+                    padding: 1rem;
+                    background-color: #e74c3c;
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                }
+                
+                .auth-btn:hover {
+                    background-color: #c0392b;
+                    transform: translateY(-2px);
+                }
+                
+                .auth-divider {
+                    text-align: center;
+                    margin: 1.5rem 0;
+                    position: relative;
+                }
+                
+                .auth-divider::before {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    left: 0;
+                    right: 0;
+                    height: 1px;
+                    background: #ddd;
+                    z-index: 1;
+                }
+                
+                .auth-divider span {
+                    background: white;
+                    padding: 0 1rem;
+                    position: relative;
+                    z-index: 2;
+                    color: #666;
+                    font-size: 0.9rem;
+                }
+                
+                .social-login {
+                    display: flex;
+                    gap: 1rem;
+                    margin-bottom: 1.5rem;
+                }
+                
+                .social-btn {
+                    flex: 1;
+                    padding: 0.8rem;
+                    border: 2px solid #ddd;
+                    background: white;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    font-weight: 500;
+                }
+                
+                .social-btn.google:hover {
+                    background: #f8f9fa;
+                    border-color: #db4437;
+                    color: #db4437;
+                }
+                
+                .social-btn.facebook:hover {
+                    background: #f8f9fa;
+                    border-color: #4267B2;
+                    color: #4267B2;
+                }
+                
+                .auth-footer {
+                    text-align: center;
+                    color: #666;
+                    font-size: 0.9rem;
+                }
+                
+                .auth-footer a {
+                    color: #3498db;
+                    text-decoration: none;
+                    font-weight: 500;
+                }
+                
+                .auth-footer a:hover {
+                    text-decoration: underline;
+                }
+                
+                .auth-footer p {
+                    margin: 0.5rem 0;
+                }
+                
+                @media (max-width: 480px) {
+                    .auth-box {
+                        padding: 2rem;
+                    }
+                    
+                    .social-login {
+                        flex-direction: column;
+                    }
+                    
+                    .form-options {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 10px;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

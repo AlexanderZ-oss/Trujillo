@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades en Trujillo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-landmark"></i> Trujillo<span>Turismo</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="hoteles.html"><i class="fas fa-hotel"></i> Hoteles</a></li>
+                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="actividades.html" class="active"><i class="fas fa-calendar-alt"></i> Actividades</a></li>
+                    <li><a href="diversion.html"><i class="fas fa-music"></i> Diversión</a></li>
+                    <li><a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a></li>
+                    <li><a href="registro.html" class="register-btn"><i class="fas fa-user-plus"></i> Registrarse</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Actividades -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Actividades en Trujillo</h2>
+                <p class="section-subtitle">Descubre eventos culturales, festivales y actividades mensuales en la Ciudad de la Eterna Primavera</p>
+            </div>
+
+            <div class="month-filter">
+                <div class="filter-buttons">
+                    <button class="month-btn active" data-month="all">Todos</button>
+                    <button class="month-btn" data-month="enero">Enero</button>
+                    <button class="month-btn" data-month="febrero">Febrero</button>
+                    <button class="month-btn" data-month="marzo">Marzo</button>
+                    <button class="month-btn" data-month="abril">Abril</button>
+                    <button class="month-btn" data-month="mayo">Mayo</button>
+                    <button class="month-btn" data-month="junio">Junio</button>
+                    <button class="month-btn" data-month="julio">Julio</button>
+                    <button class="month-btn" data-month="agosto">Agosto</button>
+                    <button class="month-btn" data-month="septiembre">Septiembre</button>
+                    <button class="month-btn" data-month="octubre">Octubre</button>
+                    <button class="month-btn" data-month="noviembre">Noviembre</button>
+                    <button class="month-btn" data-month="diciembre">Diciembre</button>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar actividades por nombre o tipo...">
+                </div>
+            </div>
+
+            <div class="activities-grid" id="activitiesGrid">
+                <!-- Las actividades se cargarán dinámicamente -->
+            </div>
+
+            <!-- Template para tarjeta de actividad -->
+            <template id="activityTemplate">
+                <div class="activity-card" data-month="{mes}">
+                    <div class="activity-header">
+                        <span class="activity-date">{fecha}</span>
+                        <span class="activity-category">{categoria}</span>
+                    </div>
+                    <div class="activity-image" style="background-image: url('{imagen}');"></div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">{titulo}</h3>
+                        <p class="activity-location"><i class="fas fa-map-marker-alt"></i> {ubicacion}</p>
+                        <p class="activity-description">{descripcion}</p>
+                        <div class="activity-details">
+                            <span><i class="fas fa-clock"></i> {hora}</span>
+                            <span><i class="fas fa-money-bill-wave"></i> {precio}</span>
+                        </div>
+                        <button class="btn btn-primary more-info" data-id="{id}">Más Información</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Modal de Detalles -->
+    <div id="activityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detalles de la Actividad</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-landmark"></i> Trujillo Turismo</h3>
+                    <p>Tu guía completa para descubrir la belleza y cultura de Trujillo, Perú.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="hoteles.html">Hoteles</a></li>
+                        <li><a href="restaurantes.html">Restaurantes</a></li>
+                        <li><a href="actividades.html">Actividades</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Trujillo, La Libertad, Perú</p>
+                    <p><i class="fas fa-phone"></i> +51 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@trujilloturismo.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trujillo Turismo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Datos de actividades por meses
+        const actividades = [
+            // Enero
+            {
+                id: 1,
+                titulo: "Fiesta de los Reyes Magos",
+                mes: "enero",
+                fecha: "6 Enero",
+                ubicacion: "Plaza de Armas de Trujillo",
+                descripcion: "Desfile tradicional de los Reyes Magos con carros alegóricos, música y danzas típicas. Celebración religiosa y cultural.",
+                imagen: "https://images.unsplash.com/photo-1575917649705-5b59f8b0b606?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "Festival Religioso",
+                hora: "4:00 PM - 9:00 PM",
+                precio: "Gratuito",
+                detalles: "Evento familiar con actividades para niños, entrega de regalos y presentaciones artísticas."
+            },
+            {
+                id: 2,
+                titulo: "Verano Cultural Trujillano",
+                mes: "enero",
+                fecha: "Todo Enero",
+                ubicacion: "Varios escenarios de Trujillo",
+                descripcion: "Serie de conciertos, exposiciones y obras de teatro durante todo el mes de enero.",
+                imagen: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "Cultural",
+                hora: "Varía según evento",
+                precio: "Desde S/ 20",
+                detalles: "Consulta la programación diaria en la página oficial de la municipalidad."
+            },
+            
+            // Febrero
+            {
+                id: 3,
+                titulo: "Festival de la Marinera",
+                mes: "febrero",
+                fecha: "Última semana de Febrero",
+                ubicacion: "Coliseo Gran Chimú y Plaza de Armas",
+                descripcion: "El evento más importante de Trujillo. Competencia nacional de marinera con participantes de todo el Perú.",
+                imagen: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                categoria: "Festival Nacional",
+                hora: "Todo el día",
+                precio: "Desde S/ 50",
+                detalles: "Incluye concursos, pasacalles, fiestas y eventos gastronómicos."
+            },
+            
+            // Marzo
+            {
+                id: 4,
+                titulo: "Festival de la Primavera",
+                mes: "marzo",
+                fecha: "Fin de semana de Equinoccio",
+                ubicacion: "Calles principales de Trujillo",
+                descripcion: "Celebración del inicio de la primavera con desfile de carros alegóricos, reinado y actividades al aire libre.",
+                imagen: "https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                categoria: "Festival",
+                hora: "10:00 AM - 10:00 PM",
+                precio: "Gratuito",
+                detalles: "No te pierdas el concurso de carros alegóricos y el show de fuegos artificiales."
+            },
+            
+            // Abril
+            {
+                id: 5,
+                titulo: "Semana Santa Trujillana",
+                mes: "abril",
+                fecha: "Semana Santa",
+                ubicacion: "Iglesias del Centro Histórico",
+                descripcion: "Procesiones religiosas, misas especiales y representaciones de la Pasión de Cristo.",
+                imagen: "https://images.unsplash.com/photo-1580136607996-bd8c2be0e2c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "Religioso",
+                hora: "Varía según actividad",
+                precio: "Gratuito",
+                detalles: "Las procesiones más importantes son el Viernes Santo y Domingo de Resurrección."
+            },
+            
+            // Mayo
+            {
+                id: 6,
+                titulo: "Feria del Libro de Trujillo",
+                mes: "mayo",
+                fecha: "Segunda quincena de Mayo",
+                ubicacion: "Real Plaza Trujillo",
+                descripcion: "Feria literaria con presentación de libros, conferencias con autores y actividades culturales.",
+                imagen: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                categoria: "Cultural",
+                hora: "10:00 AM - 9:00 PM",
+                precio: "Ingreso Gratuito",
+                detalles: "Descuentos especiales en libros y firmas de autores nacionales e internacionales."
+            },
+            
+            // Junio
+            {
+                id: 7,
+                titulo: "Fiesta de San Juan",
+                mes: "junio",
+                fecha: "24 de Junio",
+                ubicacion: "Balneario de Huanchaco",
+                descripcion: "Celebración del santo patrón con fiestas en la playa, música y tradiciones costeñas.",
+                imagen: "https://images.unsplash.com/photo-1591030434469-3d78c7b7a1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                categoria: "Festival Costeño",
+                hora: "Todo el día",
+                precio: "Gratuito",
+                detalles: "Actividades playeras, competencias deportivas y gastronomía típica."
+            },
+            
+            // Julio
+            {
+                id: 8,
+                titulo: "Fiesta de la Independencia Nacional",
+                mes: "julio",
+                fecha: "28-29 Julio",
+                ubicacion: "Plaza de Armas y Palacio Municipal",
+                descripcion: "Celebración de las Fiestas Patrias con desfile cívico-militar y actividades patrióticas.",
+                imagen: "https://images.unsplash.com/photo-1591030434469-3d78c7b7a1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                categoria: "Patriótico",
+                hora: "9:00 AM - 6:00 PM",
+                precio: "Gratuito",
+                detalles: "Desfile principal el 28 de julio por la mañana en la Plaza de Armas."
+            },
+            
+            // Agosto
+            {
+                id: 9,
+                titulo: "Festival de Teatro de Trujillo",
+                mes: "agosto",
+                fecha: "Todo Agosto",
+                ubicacion: "Teatro Municipal y otros espacios",
+                descripcion: "Festival internacional de teatro con compañías nacionales y extranjeras.",
+                imagen: "https://images.unsplash.com/photo-1492684223066-e9e4aab4d25e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "Teatro",
+                hora: "Varía según función",
+                precio: "Desde S/ 30",
+                detalles: "Obras clásicas y contemporáneas, talleres y encuentros con actores."
+            },
+            
+            // Septiembre
+            {
+                id: 10,
+                titulo: "Festival Internacional de la Primavera",
+                mes: "septiembre",
+                fecha: "Última semana de Septiembre",
+                ubicacion: "Toda la ciudad",
+                descripcion: "El evento más colorido de Trujillo con reinado, desfiles y conciertos.",
+                imagen: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                categoria: "Festival Internacional",
+                hora: "Todo el día",
+                precio: "Gratuito - S/ 100 (conciertos)",
+                detalles: "Atrae a miles de turistas nacionales e internacionales cada año."
+            },
+            
+            // Octubre
+            {
+                id: 11,
+                titulo: "Señor de los Milagros",
+                mes: "octubre",
+                fecha: "Todo Octubre",
+                ubicacion: "Iglesia de San Agustín",
+                descripcion: "Procesión religiosa más grande de Trujillo en honor al Señor de los Milagros.",
+                imagen: "https://images.unsplash.com/photo-1580136607996-bd8c2be0e2c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "Religioso",
+                hora: "Varía según procesión",
+                precio: "Gratuito",
+                detalles: "Procesiones todos los domingos de octubre, la principal el último domingo."
+            },
+            
+            // Noviembre
+            {
+                id: 12,
+                titulo: "Festival de la Canción Trujillana",
+                mes: "noviembre",
+                fecha: "Primera semana de Noviembre",
+                ubicacion: "Teatro Municipal",
+                descripcion: "Competencia de música criolla y marinera con artistas locales y nacionales.",
+                imagen: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "Música",
+                hora: "7:00 PM - 11:00 PM",
+                precio: "S/ 40 - S/ 100",
+                detalles: "Incluye categorías profesionales y aficionados."
+            },
+            
+            // Diciembre
+            {
+                id: 13,
+                titulo: "Feria de Navidad",
+                mes: "diciembre",
+                fecha: "Todo Diciembre",
+                ubicacion: "Plaza de Armas y alamedas",
+                descripcion: "Mercado navideño, decoraciones luminosas y actividades familiares.",
+                imagen: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                categoria: "Navideño",
+                hora: "6:00 PM - 12:00 AM",
+                precio: "Gratuito",
+                detalles: "Villancicos, nacimientos monumentales y fuegos artificiales en Nochebuena."
+            },
+            {
+                id: 14,
+                titulo: "Año Nuevo en la Plaza",
+                mes: "diciembre",
+                fecha: "31 Diciembre",
+                ubicacion: "Plaza de Armas",
+                descripcion: "Celebración de fin de año con conciertos, fuegos artificiales y uvas de la suerte.",
+                imagen: "https://images.unsplash.com/photo-1600112809500-7285dc5ddefe?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                categoria: "Celebración",
+                hora: "9:00 PM - 1:00 AM",
+                precio: "Gratuito",
+                detalles: "Show musical desde las 9 PM, cuenta regresiva y fuegos artificiales a medianoche."
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const activitiesGrid = document.getElementById('activitiesGrid');
+            const template = document.getElementById('activityTemplate');
+            const monthButtons = document.querySelectorAll('.month-btn');
+            const searchInput = document.getElementById('searchInput');
+            const activityModal = document.getElementById('activityModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const closeModal = document.querySelector('.close-modal');
+
+            function renderActivities(activitiesArray) {
+                activitiesGrid.innerHTML = '';
+                activitiesArray.forEach(activity => {
+                    const card = document.createElement('div');
+                    let html = template.innerHTML
+                        .replace(/{id}/g, activity.id)
+                        .replace(/{titulo}/g, activity.titulo)
+                        .replace(/{mes}/g, activity.mes)
+                        .replace(/{fecha}/g, activity.fecha)
+                        .replace(/{ubicacion}/g, activity.ubicacion)
+                        .replace(/{descripcion}/g, activity.descripcion)
+                        .replace(/{imagen}/g, activity.imagen)
+                        .replace(/{categoria}/g, activity.categoria)
+                        .replace(/{hora}/g, activity.hora)
+                        .replace(/{precio}/g, activity.precio);
+                    
+                    card.innerHTML = html;
+                    card.classList.add('animate-card');
+                    activitiesGrid.appendChild(card);
+                });
+
+                // Agregar event listeners
+                document.querySelectorAll('.more-info').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const activityId = parseInt(this.getAttribute('data-id'));
+                        showActivityDetails(activityId);
+                    });
+                });
+            }
+
+            function filterActivities() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const activeMonth = document.querySelector('.month-btn.active').getAttribute('data-month');
+
+                let filtered = actividades.filter(activity => {
+                    const matchesSearch = activity.titulo.toLowerCase().includes(searchTerm) ||
+                                         activity.descripcion.toLowerCase().includes(searchTerm) ||
+                                         activity.categoria.toLowerCase().includes(searchTerm);
+
+                    const matchesMonth = activeMonth === 'all' || activity.mes === activeMonth;
+
+                    return matchesSearch && matchesMonth;
+                });
+
+                renderActivities(filtered);
+            }
+
+            function showActivityDetails(id) {
+                const activity = actividades.find(a => a.id === id);
+                if (!activity) return;
+
+                modalTitle.textContent = activity.titulo;
+
+                modalContent.innerHTML = `
+                    <div class="activity-details-modal">
+                        <div class="detail-image" style="background-image: url('${activity.imagen}'); height: 250px; border-radius: 8px; margin-bottom: 20px;"></div>
+                        <div class="detail-info">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div>
+                                    <span class="activity-date" style="background: #e74c3c; color: white; padding: 5px 10px; border-radius: 4px;">${activity.fecha}</span>
+                                    <span class="activity-category" style="background: #3498db; color: white; padding: 5px 10px; border-radius: 4px; margin-left: 10px;">${activity.categoria}</span>
+                                </div>
+                            </div>
+                            <p><strong><i class="fas fa-map-marker-alt"></i> Ubicación:</strong> ${activity.ubicacion}</p>
+                            <p><strong><i class="fas fa-clock"></i> Horario:</strong> ${activity.hora}</p>
+                            <p><strong><i class="fas fa-money-bill-wave"></i> Precio:</strong> ${activity.precio}</p>
+                            <p style="margin-top: 15px;"><strong>Descripción:</strong></p>
+                            <p>${activity.descripcion}</p>
+                            <p style="margin-top: 15px;"><strong>Detalles adicionales:</strong></p>
+                            <p>${activity.detalles}</p>
+                            <div style="margin-top: 25px; display: flex; gap: 10px;">
+                                <button class="btn btn-secondary close-modal">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                activityModal.style.display = 'flex';
+            }
+
+            // Event Listeners
+            monthButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    monthButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    filterActivities();
+                });
+            });
+
+            searchInput.addEventListener('input', filterActivities);
+
+            // Cerrar modal
+            closeModal.addEventListener('click', () => {
+                activityModal.style.display = 'none';
+            });
+
+            activityModal.addEventListener('click', (e) => {
+                if (e.target === activityModal || e.target.classList.contains('close-modal')) {
+                    activityModal.style.display = 'none';
+                }
+            });
+
+            // Estilos adicionales para actividades
+            const style = document.createElement('style');
+            style.textContent = `
+                .month-filter {
+                    margin-bottom: 2rem;
+                }
+                
+                .filter-buttons {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    justify-content: center;
+                }
+                
+                .month-btn {
+                    padding: 8px 16px;
+                    background: #f0f0f0;
+                    border: none;
+                    border-radius: 20px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-weight: 500;
+                }
+                
+                .month-btn.active {
+                    background: #e74c3c;
+                    color: white;
+                }
+                
+                .month-btn:hover:not(.active) {
+                    background: #ddd;
+                }
+                
+                .activities-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                    gap: 2rem;
+                }
+                
+                .activity-card {
+                    background: white;
+                    border-radius: var(--border-radius);
+                    overflow: hidden;
+                    box-shadow: var(--shadow);
+                    transition: var(--transition);
+                }
+                
+                .activity-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+                }
+                
+                .activity-header {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 1rem;
+                    background: #f8f9fa;
+                }
+                
+                .activity-date {
+                    background: #2c3e50;
+                    color: white;
+                    padding: 4px 12px;
+                    border-radius: 4px;
+                    font-size: 0.9rem;
+                }
+                
+                .activity-category {
+                    background: #3498db;
+                    color: white;
+                    padding: 4px 12px;
+                    border-radius: 4px;
+                    font-size: 0.9rem;
+                }
+                
+                .activity-image {
+                    height: 200px;
+                    background-size: cover;
+                    background-position: center;
+                }
+                
+                .activity-content {
+                    padding: 1.5rem;
+                }
+                
+                .activity-title {
+                    font-size: 1.3rem;
+                    color: var(--primary-color);
+                    margin-bottom: 0.5rem;
+                }
+                
+                .activity-location {
+                    color: #666;
+                    margin-bottom: 1rem;
+                    font-size: 0.9rem;
+                }
+                
+                .activity-description {
+                    color: #666;
+                    margin-bottom: 1rem;
+                    font-size: 0.95rem;
+                }
+                
+                .activity-details {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 1rem;
+                    color: #666;
+                    font-size: 0.9rem;
+                }
+                
+                @media (max-width: 768px) {
+                    .activities-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .filter-buttons {
+                        overflow-x: auto;
+                        padding-bottom: 10px;
+                        justify-content: flex-start;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Renderizar actividades inicialmente
+            renderActivities(actividades);
+        });
+    </script>
+</body>
+</html>

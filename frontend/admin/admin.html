@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Trujillo Turismo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-landmark"></i> Trujillo<span>Turismo</span> <span
+                            style="font-size: 0.8rem; color: #e74c3c;">Admin</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="../pages/hoteles.html"><i class="fas fa-hotel"></i> Hoteles</a></li>
+                    <li><a href="../pages/restaurantes.html"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="../pages/actividades.html"><i class="fas fa-calendar-alt"></i> Actividades</a></li>
+                    <li><a href="../pages/diversion.html"><i class="fas fa-music"></i> Diversión</a></li>
+                    <li><a href="#" id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar
+                            Sesión</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Panel de Administración -->
+    <section class="admin-container">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="section-title"><i class="fas fa-cogs"></i> Panel de Administración</h1>
+                <p class="section-subtitle">Bienvenido al sistema de gestión de Trujillo Turismo</p>
+
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,254</h3>
+                            <p>Usuarios Registrados</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hotel"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>48</h3>
+                            <p>Hoteles Listados</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>72</h3>
+                            <p>Restaurantes</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Eventos Activos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <div class="admin-card" onclick="navigateTo('users')">
+                    <div class="admin-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Gestión de Usuarios</h3>
+                    <p>Administra usuarios, roles y permisos. Visualiza, edita o elimina cuentas.</p>
+                </div>
+
+                <div class="admin-card" onclick="navigateTo('hotels')">
+                    <div class="admin-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Gestión de Hoteles</h3>
+                    <p>Agrega, edita o elimina hoteles. Administra información y disponibilidad.</p>
+                </div>
+
+                <div class="admin-card" onclick="navigateTo('restaurants')">
+                    <div class="admin-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Gestión de Restaurantes</h3>
+                    <p>Controla el listado de restaurantes, menús y horarios.</p>
+                </div>
+
+                <div class="admin-card" onclick="navigateTo('activities')">
+                    <div class="admin-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Gestión de Actividades</h3>
+                    <p>Programa eventos, festivales y actividades culturales.</p>
+                </div>
+
+                <div class="admin-card" onclick="navigateTo('entertainment')">
+                    <div class="admin-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Gestión de Diversión</h3>
+                    <p>Administra discotecas, conciertos y eventos nocturnos.</p>
+                </div>
+
+                <div class="admin-card" onclick="navigateTo('reports')">
+                    <div class="admin-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Reportes y Estadísticas</h3>
+                    <p>Genera reportes, visualiza métricas y analiza datos.</p>
+                </div>
+
+                <div class="admin-card" onclick="navigateTo('logs')">
+                    <div class="admin-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Registros de Acceso</h3>
+                    <p>Monitorea inicios de sesión y actividad del sistema.</p>
+                </div>
+
+                <div class="admin-card" onclick="navigateTo('settings')">
+                    <div class="admin-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Configuración del Sistema</h3>
+                    <p>Ajusta parámetros del sitio y configuraciones generales.</p>
+                </div>
+            </div>
+
+            <!-- Últimas Actividades -->
+            <div class="recent-activities">
+                <h2><i class="fas fa-history"></i> Actividad Reciente</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Nuevo usuario registrado:</strong> Juan Pérez (juan@email.com)</p>
+                            <span class="activity-time">Hace 5 minutos</span>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Hotel actualizado:</strong> Hotel Libertador (Nuevas fotos agregadas)</p>
+                            <span class="activity-time">Hace 1 hora</span>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon primary">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Nuevo evento agregado:</strong> Festival de la Marinera 2024</p>
+                            <span class="activity-time">Hace 3 horas</span>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon danger">
+                            <i class="fas fa-user-times"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Usuario eliminado:</strong> maria123@email.com</p>
+                            <span class="activity-time">Ayer, 14:30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-landmark"></i> Trujillo Turismo</h3>
+                    <p>Sistema de Administración - Versión 2.0</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Accesos Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Sitio Principal</a></li>
+                        <li><a href="#" onclick="navigateTo('users')">Usuarios</a></li>
+                        <li><a href="#" onclick="navigateTo('reports')">Reportes</a></li>
+                        <li><a href="#" onclick="navigateTo('logs')">Registros</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Soporte</h3>
+                    <p><i class="fas fa-user-shield"></i> Administrador: admin@trujilloturismo.com</p>
+                    <p><i class="fas fa-phone"></i> Soporte Técnico: +51 987 654 321</p>
+                    <p><i class="fas fa-exclamation-circle"></i> <a href="#" style="color: #ddd;">Reportar Problema</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trujillo Turismo - Panel de Administración. Todos los derechos reservados.</p>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Último acceso: <span id="lastAccess"></span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Verificar si el usuario es administrador
+            const usuario = JSON.parse(localStorage.getItem('usuario'));
+            const token = localStorage.getItem('token');
+            if (!usuario || usuario.rol !== 'admin' || !token) {
+                alert('Acceso denegado. Solo administradores pueden acceder a esta sección.');
+                window.location.href = '../pages/login.html';
+                return;
+            }
+
+            // Actualizar último acceso
+            const lastAccess = document.getElementById('lastAccess');
+            lastAccess.textContent = new Date().toLocaleString('es-PE');
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                localStorage.removeItem('usuario');
+                localStorage.removeItem('rememberMe');
+                window.location.href = '../pages/login.html';
+            });
+
+            // Estilos adicionales para admin
+            const style = document.createElement('style');
+            style.textContent = `
+                .admin-container {
+                    padding: 8rem 0 4rem;
+                    min-height: 100vh;
+                    background: #f8f9fa;
+                }
+                
+                .admin-header {
+                    background: white;
+                    padding: 2rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                    margin-bottom: 2rem;
+                }
+                
+                .admin-stats {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 1.5rem;
+                    margin-top: 2rem;
+                }
+                
+                .stat-card {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    padding: 1.5rem;
+                    border-radius: var(--border-radius);
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    transition: transform 0.3s ease;
+                }
+                
+                .stat-card:hover {
+                    transform: translateY(-5px);
+                }
+                
+                .stat-icon {
+                    font-size: 2.5rem;
+                    opacity: 0.9;
+                }
+                
+                .stat-info h3 {
+                    font-size: 2rem;
+                    margin: 0;
+                }
+                
+                .stat-info p {
+                    margin: 5px 0 0 0;
+                    opacity: 0.9;
+                    font-size: 0.9rem;
+                }
+                
+                .admin-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                    gap: 1.5rem;
+                    margin-bottom: 3rem;
+                }
+                
+                .admin-card {
+                    background: white;
+                    padding: 2rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                    text-align: center;
+                    transition: all 0.3s ease;
+                    cursor: pointer;
+                    border: 2px solid transparent;
+                }
+                
+                .admin-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+                    border-color: #3498db;
+                }
+                
+                .admin-icon {
+                    font-size: 2.5rem;
+                    color: #3498db;
+                    margin-bottom: 1rem;
+                }
+                
+                .admin-card h3 {
+                    color: #2c3e50;
+                    margin-bottom: 0.5rem;
+                    font-size: 1.3rem;
+                }
+                
+                .admin-card p {
+                    color: #666;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                }
+                
+                .recent-activities {
+                    background: white;
+                    padding: 2rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                }
+                
+                .recent-activities h2 {
+                    color: #2c3e50;
+                    margin-bottom: 1.5rem;
+                    font-size: 1.5rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+                
+                .activity-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                
+                .activity-item {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 1rem;
+                    padding: 1rem;
+                    background: #f8f9fa;
+                    border-radius: 8px;
+                    transition: background 0.3s ease;
+                }
+                
+                .activity-item:hover {
+                    background: #e9ecef;
+                }
+                
+                .activity-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.2rem;
+                }
+                
+                .activity-icon.success {
+                    background: #d4edda;
+                    color: #155724;
+                }
+                
+                .activity-icon.warning {
+                    background: #fff3cd;
+                    color: #856404;
+                }
+                
+                .activity-icon.primary {
+                    background: #cce5ff;
+                    color: #004085;
+                }
+                
+                .activity-icon.danger {
+                    background: #f8d7da;
+                    color: #721c24;
+                }
+                
+                .activity-content {
+                    flex: 1;
+                }
+                
+                .activity-content p {
+                    margin: 0 0 5px 0;
+                    color: #2c3e50;
+                }
+                
+                .activity-time {
+                    color: #666;
+                    font-size: 0.85rem;
+                }
+                
+                .logout-btn {
+                    background: #dc3545 !important;
+                    color: white !important;
+                    padding: 0.5rem 1.5rem !important;
+                    border-radius: var(--border-radius);
+                }
+                
+                .logout-btn:hover {
+                    background: #c82333 !important;
+                }
+                
+                @media (max-width: 768px) {
+                    .admin-grid {
+                        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                    }
+                    
+                    .admin-stats {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                }
+                
+                @media (max-width: 480px) {
+                    .admin-stats {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .admin-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .activity-item {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        function navigateTo(section) {
+            // En una implementación real, esto cargaría diferentes vistas
+            // Por ahora mostramos un mensaje
+            const sections = {
+                'users': 'Gestión de Usuarios',
+                'hotels': 'Gestión de Hoteles',
+                'restaurants': 'Gestión de Restaurantes',
+                'activities': 'Gestión de Actividades',
+                'entertainment': 'Gestión de Diversión',
+                'reports': 'Reportes y Estadísticas',
+                'logs': 'Registros de Acceso',
+                'settings': 'Configuración del Sistema'
+            };
+
+            alert(`Cargando: ${sections[section]}\n\nEn una implementación completa, esto cargaría la interfaz correspondiente.`);
+
+            // Para la demostración, redirigimos al panel detallado
+            if (section === 'users') {
+                window.location.href = 'admin-panel.html?section=users';
+            }
+        }
+    </script>
+</body>
+
+</html>

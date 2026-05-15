@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios - Trujillo Turismo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-landmark"></i> Trujillo<span>Turismo</span> <span style="font-size: 0.8rem; color: #e74c3c;">Admin</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-users-cog"></i> Usuarios</a></li>
+                    <li><a href="#"><i class="fas fa-hotel"></i> Hoteles</a></li>
+                    <li><a href="#"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="#"><i class="fas fa-chart-bar"></i> Reportes</a></li>
+                    <li><a href="../index.html" class="logout-btn"><i class="fas fa-external-link-alt"></i> Sitio Principal</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Panel de Gestión de Usuarios -->
+    <section class="admin-panel-container">
+        <div class="container">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h1><i class="fas fa-users-cog"></i> Gestión de Usuarios</h1>
+                    <p>Administra los usuarios registrados en el sistema</p>
+                </div>
+                <div class="panel-actions">
+                    <button class="btn btn-primary" id="addUserBtn">
+                        <i class="fas fa-user-plus"></i> Agregar Usuario
+                    </button>
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <i class="fas fa-file-export"></i> Exportar
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-filters">
+                <div class="filter-group">
+                    <input type="text" id="searchUsers" placeholder="Buscar usuarios...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-group">
+                    <select id="roleFilter">
+                        <option value="">Todos los roles</option>
+                        <option value="admin">Administrador</option>
+                        <option value="usuario">Usuario</option>
+                        <option value="editor">Editor</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="statusFilter">
+                        <option value="">Todos los estados</option>
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                        <option value="pendiente">Pendiente</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" id="clearFilters">
+                    <i class="fas fa-times"></i> Limpiar
+                </button>
+            </div>
+
+            <div class="panel-content">
+                <div class="table-container">
+                    <table id="usersTable" class="display">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Teléfono</th>
+                                <th>Registro</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-stats">
+                <div class="stat-box">
+                    <h3>Total Usuarios</h3>
+                    <p class="stat-number">1,254</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Activos Hoy</h3>
+                    <p class="stat-number">48</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Nuevos (30 días)</h3>
+                    <p class="stat-number">156</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Administradores</h3>
+                    <p class="stat-number">8</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Agregar/Editar Usuario -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalUserTitle">Agregar Nuevo Usuario</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="userForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalNombre">Nombres *</label>
+                        <input type="text" id="modalNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalApellido">Apellidos *</label>
+                        <input type="text" id="modalApellido" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalEmail">Email *</label>
+                    <input type="email" id="modalEmail" required>
+                    <small class="form-help">Debe terminar en .com</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalPassword">Contraseña *</label>
+                        <input type="password" id="modalPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalConfirmPassword">Confirmar Contraseña *</label>
+                        <input type="password" id="modalConfirmPassword" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalTelefono">Teléfono</label>
+                        <input type="tel" id="modalTelefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalRol">Rol *</label>
+                        <select id="modalRol" required>
+                            <option value="usuario">Usuario</option>
+                            <option value="editor">Editor</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalEstado">Estado</label>
+                    <select id="modalEstado">
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                        <option value="pendiente">Pendiente</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="modalNewsletter">
+                        <span>Enviar correo de bienvenida</span>
+                    </label>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Guardar Usuario</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Confirmar Acción</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">¿Estás seguro de que deseas realizar esta acción?</p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmAction" class="btn btn-danger">Confirmar</button>
+                <button class="btn btn-secondary close-modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-landmark"></i> Trujillo Turismo</h3>
+                    <p>Sistema de Administración - Gestión de Usuarios</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Acciones Rápidas</h3>
+                    <ul>
+                        <li><a href="#" id="addUserLink">Agregar Usuario</a></li>
+                        <li><a href="#" id="exportData">Exportar Datos</a></li>
+                        <li><a href="admin.html">Volver al Dashboard</a></li>
+                        <li><a href="../index.html">Sitio Principal</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Soporte Técnico</h3>
+                    <p><i class="fas fa-envelope"></i> soporte@trujilloturismo.com</p>
+                    <p><i class="fas fa-phone"></i> +51 987 654 321</p>
+                    <p><i class="fas fa-clock"></i> 24/7 Soporte</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trujillo Turismo - Panel de Administración. Usuarios en línea: <span id="onlineUsers">12</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        // Configuración de API
+        const API_URL = '/api';
+        let dataTable = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar si el usuario es administrador
+            const usuario = JSON.parse(localStorage.getItem('usuario'));
+            const token = localStorage.getItem('token');
+
+            if (!usuario || usuario.rol !== 'admin' || !token) {
+                alert('Acceso denegado. Solo administradores pueden acceder a esta sección.');
+                window.location.href = '../pages/login.html';
+                return;
+            }
+
+            // Inicializar DataTable
+            initDataTable();
+
+            // Cargar usuarios
+            loadUsers();
+
+            // Referencias a elementos
+            const userModal = document.getElementById('userModal');
+            const confirmModal = document.getElementById('confirmModal');
+            const modalUserTitle = document.getElementById('modalUserTitle');
+            const userForm = document.getElementById('userForm');
+            const addUserBtn = document.getElementById('addUserBtn');
+            const addUserLink = document.getElementById('addUserLink');
+            const closeModal = document.querySelectorAll('.close-modal');
+            const searchUsers = document.getElementById('searchUsers');
+            const roleFilter = document.getElementById('roleFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const clearFilters = document.getElementById('clearFilters');
+            const exportBtn = document.getElementById('exportBtn');
+            const exportData = document.getElementById('exportData');
+            const confirmAction = document.getElementById('confirmAction');
+            const confirmMessage = document.getElementById('confirmMessage');
+
+            let currentUserId = null;
+            let currentAction = null;
+
+            // Event Listeners
+            addUserBtn.addEventListener('click', openAddUserModal);
+            addUserLink.addEventListener('click', (e) => { e.preventDefault(); openAddUserModal(); });
+            
+            // Filtros
+            searchUsers.addEventListener('keyup', () => dataTable.search(searchUsers.value).draw());
+            roleFilter.addEventListener('change', () => dataTable.column(3).search(roleFilter.value).draw());
+            statusFilter.addEventListener('change', () => dataTable.column(6).search(statusFilter.value).draw());
+            
+            clearFilters.addEventListener('click', () => {
+                searchUsers.value = '';
+                roleFilter.value = '';
+                statusFilter.value = '';
+                dataTable.search('').columns().search('').draw();
+                loadUsers(); // Recargar datos limpios
+            });
+
+            // Cerrar modales
+            closeModal.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    userModal.style.display = 'none';
+                    confirmModal.style.display = 'none';
+                    resetForm();
+                });
+            });
+
+            // Form Submit
+            userForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await saveUser();
+            });
+
+            // Confirm Action
+            confirmAction.addEventListener('click', async () => {
+                if (currentAction === 'delete' && currentUserId) {
+                    await deleteUserRequest(currentUserId);
+                }
+                confirmModal.style.display = 'none';
+            });
+
+            // Functions
+            function initDataTable() {
+                dataTable = $('#usersTable').DataTable({
+                    language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
+                    pageLength: 10,
+                    responsive: true,
+                    columns: [
+                        { data: 'UsuarioID' },
+                        { 
+                            data: null,
+                            render: data => `${data.Nombre} ${data.Apellido}`
+                        },
+                        { data: 'Email' },
+                        { 
+                            data: 'Rol',
+                            render: data => {
+                                const colors = { 'admin': 'danger', 'editor': 'warning', 'usuario': 'success' };
+                                return `<span class="badge badge-${colors[data] || 'secondary'}">${data}</span>`;
+                            }
+                        },
+                        { data: 'Telefono', defaultContent: '-' },
+                        { 
+                            data: 'FechaRegistro',
+                            render: data => new Date(data).toLocaleDateString('es-PE')
+                        },
+                        { 
+                            data: 'Estado',
+                            render: data => {
+                                const colors = { 'activo': 'success', 'inactivo': 'secondary', 'pendiente': 'warning' };
+                                return `<span class="badge badge-${colors[data] || 'secondary'}">${data}</span>`;
+                            }
+                        },
+                        {
+                            data: null,
+                            render: (data, type, row) => `
+                                <div class="action-buttons">
+                                    <button class="btn-action edit" onclick="editUser(${row.UsuarioID})"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete" onclick="confirmDelete(${row.UsuarioID}, '${row.Email}')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            `
+                        }
+                    ]
+                });
+            }
+
+            async function loadUsers() {
+                try {
+                    const response = await fetch(`${API_URL}/admin/usuarios`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        dataTable.clear().rows.add(data.data).draw();
+                        // Actualizar contadores
+                        document.getElementById('onlineUsers').textContent = Math.floor(Math.random() * 10) + 1; // Demo
+                    } else {
+                        console.error('Error cargando usuarios:', data.message);
+                    }
+                } catch (error) {
+                    console.error('Error de red:', error);
+                }
+            }
+
+            async function saveUser() {
+                const formData = {
+                    nombre: document.getElementById('modalNombre').value,
+                    apellido: document.getElementById('modalApellido').value,
+                    email: document.getElementById('modalEmail').value,
+                    telefono: document.getElementById('modalTelefono').value,
+                    rol: document.getElementById('modalRol').value,
+                    estado: document.getElementById('modalEstado').value,
+                    newsletter: document.getElementById('modalNewsletter').checked
+                };
+                
+                // Si es nuevo usuario, incluir password
+                const password = document.getElementById('modalPassword').value;
+                if (!currentUserId && password) {
+                    formData.password = password;
+                }
+
+                const url = currentUserId 
+                    ? `${API_URL}/admin/usuarios/${currentUserId}`
+                    : `${API_URL}/auth/register`; // Usar endpoint de registro o admin create
+
+                const method = currentUserId ? 'PUT' : 'POST';
+
+                try {
+                    const response = await fetch(url, {
+                        method: method,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert(currentUserId ? 'Usuario actualizado' : 'Usuario creado');
+                        userModal.style.display = 'none';
+                        resetForm();
+                        loadUsers();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                } catch (error) {
+                    alert('Error al guardar usuario');
+                }
+            }
+
+            async function deleteUserRequest(id) {
+                try {
+                    const response = await fetch(`${API_URL}/admin/usuarios/${id}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert('Usuario eliminado');
+                        loadUsers();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                } catch (error) {
+                    alert('Error al eliminar usuario');
+                }
+            }
+
+            // Expose specific functions to global scope for onclick handlers
+            window.editUser = async function(id) {
+                try {
+                    const response = await fetch(`${API_URL}/admin/usuarios/${id}`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        const user = data.data;
+                        currentUserId = user.UsuarioID;
+                        modalUserTitle.textContent = 'Editar Usuario';
+                        
+                        document.getElementById('modalNombre').value = user.Nombre;
+                        document.getElementById('modalApellido').value = user.Apellido;
+                        document.getElementById('modalEmail').value = user.Email;
+                        document.getElementById('modalTelefono').value = user.Telefono || '';
+                        document.getElementById('modalRol').value = user.Rol;
+                        document.getElementById('modalEstado').value = user.Estado;
+                        document.getElementById('modalNewsletter').checked = user.Newsletter;
+                        
+                        document.getElementById('modalPassword').required = false;
+                        document.getElementById('modalConfirmPassword').required = false;
+                        
+                        userModal.style.display = 'flex';
+                    }
+                } catch (error) {
+                    console.error(error);
+                }
+            };
+            
+            window.confirmDelete = function(id, email) {
+                currentUserId = id;
+                currentAction = 'delete';
+                confirmMessage.textContent = `¿Eliminar usuario ${email}?`;
+                confirmModal.style.display = 'flex';
+            };
+
+            function openAddUserModal() {
+                currentUserId = null;
+                modalUserTitle.textContent = 'Agregar Nuevo Usuario';
+                resetForm();
+                document.getElementById('modalPassword').required = true;
+                userModal.style.display = 'flex';
+            }
+
+            function resetForm() {
+                userForm.reset();
+                currentUserId = null;
+            }
+        });      // Estilos adicionales
+            const style = document.createElement('style');
+            style.textContent = `
+                .admin-panel-container {
+                    padding: 8rem 0 4rem;
+                    min-height: 100vh;
+                    background: #f8f9fa;
+                }
+                
+                .panel-header {
+                    background: white;
+                    padding: 2rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                    margin-bottom: 2rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                }
+                
+                .panel-title h1 {
+                    color: #2c3e50;
+                    margin-bottom: 0.5rem;
+                    font-size: 1.8rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+                
+                .panel-title p {
+                    color: #666;
+                    margin: 0;
+                }
+                
+                .panel-actions {
+                    display: flex;
+                    gap: 1rem;
+                }
+                
+                .panel-filters {
+                    background: white;
+                    padding: 1.5rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                    margin-bottom: 2rem;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                    align-items: center;
+                }
+                
+                .filter-group {
+                    position: relative;
+                    flex: 1;
+                    min-width: 200px;
+                }
+                
+                .filter-group input,
+                .filter-group select {
+                    width: 100%;
+                    padding: 0.8rem 1rem 0.8rem 2.5rem;
+                    border: 2px solid #ddd;
+                    border-radius: var(--border-radius);
+                    font-size: 0.95rem;
+                }
+                
+                .filter-group i {
+                    position: absolute;
+                    left: 1rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: #666;
+                }
+                
+                .panel-content {
+                    background: white;
+                    padding: 2rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                    margin-bottom: 2rem;
+                    overflow-x: auto;
+                }
+                
+                .table-container {
+                    width: 100%;
+                }
+                
+                .action-buttons {
+                    display: flex;
+                    gap: 0.5rem;
+                }
+                
+                .btn-action {
+                    width: 35px;
+                    height: 35px;
+                    border: none;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: all 0.3s ease;
+                }
+                
+                .btn-action.edit {
+                    background: #3498db;
+                    color: white;
+                }
+                
+                .btn-action.delete {
+                    background: #e74c3c;
+                    color: white;
+                }
+                
+                .btn-action.view {
+                    background: #2c3e50;
+                    color: white;
+                }
+                
+                .btn-action:hover {
+                    opacity: 0.8;
+                    transform: translateY(-2px);
+                }
+                
+                .badge {
+                    padding: 5px 12px;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+                
+                .badge-success {
+                    background: #d4edda;
+                    color: #155724;
+                }
+                
+                .badge-warning {
+                    background: #fff3cd;
+                    color: #856404;
+                }
+                
+                .badge-danger {
+                    background: #f8d7da;
+                    color: #721c24;
+                }
+                
+                .badge-secondary {
+                    background: #e2e3e5;
+                    color: #383d41;
+                }
+                
+                .panel-stats {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 1.5rem;
+                }
+                
+                .stat-box {
+                    background: white;
+                    padding: 1.5rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                    text-align: center;
+                }
+                
+                .stat-box h3 {
+                    color: #666;
+                    font-size: 1rem;
+                    margin-bottom: 0.5rem;
+                }
+                
+                .stat-number {
+                    font-size: 2rem;
+                    font-weight: bold;
+                    color: #2c3e50;
+                    margin: 0;
+                }
+                
+                .modal-actions {
+                    display: flex;
+                    gap: 1rem;
+                    margin-top: 1.5rem;
+                }
+                
+                @media (max-width: 768px) {
+                    .panel-header {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    
+                    .panel-actions {
+                        width: 100%;
+                        justify-content: flex-start;
+                    }
+                    
+                    .panel-filters {
+                        flex-direction: column;
+                    }
+                    
+                    .filter-group {
+                        min-width: 100%;
+                    }
+                    
+                    .action-buttons {
+                        flex-direction: column;
+                    }
+                    
+                    .btn-action {
+                        width: 100%;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Usuarios en línea aleatorio
+            document.getElementById('onlineUsers').textContent = Math.floor(Math.random() * 50) + 10;
+        });
+    </script>
+</body>
+</html>
